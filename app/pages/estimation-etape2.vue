@@ -181,14 +181,16 @@ const projectTypeHint = computed(() => {
 
     <!-- Footer -->
     <footer class="bg-surface-container-low dark:bg-tertiary-container w-full border-t border-outline-variant mt-auto">
-        <div class="flex flex-col md:flex-row justify-between items-center py-stack-md px-gutter max-w-container-max mx-auto opacity-80">
-            <div class="font-headline-sm text-headline-sm text-primary mb-4 md:mb-0 flex items-center gap-2">
-                <img src="/logo.png" alt="Geomatic Surveys" class="h-16 w-auto object-contain" />
+        <div class="flex flex-col md:flex-row justify-between items-center py-stack-md px-gutter max-w-container-max mx-auto opacity-80 gap-4">
+            <div class="font-headline-sm text-headline-sm text-primary mb-4 md:mb-0 flex items-center justify-center gap-2">
+                <NuxtLink to="/">
+                    <img src="/logo.png" alt="Geomatic Surveys" class="h-16 w-auto object-contain" />
+                </NuxtLink>
             </div>
             <div class="text-on-surface dark:text-on-tertiary-container font-body-sm text-body-sm text-center md:text-left mb-4 md:mb-0">
                 © 2024 Geomatic Surveys. Geospatial Precision Guaranteed.
             </div>
-            <div class="flex gap-4">
+            <div class="flex flex-wrap justify-center md:justify-end gap-4">
                 <a class="text-on-surface-variant hover:underline font-body-sm text-body-sm font-label-caps text-label-caps" href="#">Privacy Policy</a>
                 <a class="text-on-surface-variant hover:underline font-body-sm text-body-sm font-label-caps text-label-caps" href="#">Terms of Service</a>
                 <a class="text-on-surface-variant hover:underline font-body-sm text-body-sm font-label-caps text-label-caps" href="#">Compliance</a>

@@ -60,10 +60,12 @@ const toggleMobileMenu = () => {
     </main>
     <!-- Footer -->
     <footer class="bg-surface-container-highest dark:bg-tertiary-container w-full border-t border-outline-variant dark:border-outline relative z-10">
-      <div class="w-full px-4 md:px-margin-desktop py-stack-lg max-w-container-max mx-auto grid grid-cols-1 md:grid-cols-3 gap-gutter">
-        <div class="space-y-stack-sm">
+      <div class="w-full px-4 md:px-margin-desktop py-stack-lg max-w-container-max mx-auto grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-gutter text-center md:text-left">
+        <div class="space-y-stack-sm flex flex-col items-center md:items-start">
           <div class="mb-4">
-            <img src="/logo.png" alt="Geomatic Surveys" class="h-24 w-auto object-contain" />
+            <NuxtLink to="/">
+              <img src="/logo.png" alt="Geomatic Surveys" class="h-24 w-auto object-contain" />
+            </NuxtLink>
           </div>
           <p class="font-body-sm text-body-sm text-on-surface-variant dark:text-outline-variant">
             NUI: [Numéro d'Identifiant Unique]
@@ -72,9 +74,9 @@ const toggleMobileMenu = () => {
             © Geomatic Surveys.
           </p>
         </div>
-        <div class="space-y-stack-sm">
+        <div class="space-y-stack-sm flex flex-col items-center md:items-start">
           <h4 class="font-label-caps text-label-caps text-on-surface dark:text-on-tertiary-container">Contact</h4>
-          <ul class="space-y-2 font-body-sm text-body-sm text-on-surface-variant dark:text-outline-variant">
+          <ul class="space-y-2 font-body-sm text-body-sm text-on-surface-variant dark:text-outline-variant flex flex-col items-center md:items-start">
             <li class="hover:text-primary dark:hover:text-primary-fixed transition-colors flex items-center gap-2">
               <span class="material-symbols-outlined text-sm">location_on</span>
               PK12 - Douala
@@ -89,7 +91,7 @@ const toggleMobileMenu = () => {
             </li>
           </ul>
         </div>
-        <div class="space-y-stack-sm flex flex-col md:items-end justify-center mt-stack-md md:mt-0 pt-6 md:pt-0 border-t border-outline-variant/30 md:border-none">
+        <div class="space-y-stack-sm flex flex-col items-center md:items-end justify-center mt-stack-md md:mt-0 pt-6 md:pt-0 border-t border-outline-variant/30 md:border-none w-full">
           <button class="w-full md:w-auto bg-primary text-on-primary font-label-caps text-label-caps px-6 py-4 md:py-3 rounded-DEFAULT hover:bg-primary-container transition-colors shadow-sm">
             Espace Client
           </button>
