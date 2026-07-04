@@ -14,11 +14,11 @@
           <p class="font-body-lg text-body-lg text-on-surface-variant max-w-xl mb-stack-lg">
             Acquisition, traitement et modélisation de données géospatiales haute précision. Nous déployons des technologies de pointe (Drones, LiDAR, SIG) pour cartographier et analyser vos territoires avec une exactitude millimétrique.
           </p>
-          <div class="flex flex-wrap gap-4">
-            <button class="bg-primary text-on-primary px-6 py-3 rounded-sm font-label-caps text-label-caps hover:bg-primary/90 transition-colors">
+          <div class="flex flex-col sm:flex-row gap-4 w-full">
+            <button class="w-full sm:w-auto text-center bg-primary text-on-primary px-6 py-4 sm:py-3 rounded-sm font-label-caps text-label-caps hover:bg-primary/90 transition-colors">
               Voir nos équipements
             </button>
-            <button class="bg-surface-container-lowest text-primary border border-outline-variant px-6 py-3 rounded-sm font-label-caps text-label-caps hover:bg-surface-container-low transition-colors">
+            <button class="w-full sm:w-auto text-center bg-surface-container-lowest text-primary border border-outline-variant px-6 py-4 sm:py-3 rounded-sm font-label-caps text-label-caps hover:bg-surface-container-low transition-colors">
               Cas d'études
             </button>
           </div>
@@ -121,7 +121,7 @@
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
           <!-- Vue Satellitaire -->
-          <div class="relative h-[300px] md:h-[400px] rounded-xl overflow-hidden border border-outline-variant shadow-sm group">
+          <div class="relative h-[250px] md:h-[400px] rounded-xl overflow-hidden border border-outline-variant shadow-sm group">
             <img src="/images/urban.png" alt="Satellite view" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
             <div class="absolute top-4 left-4 bg-surface-container-lowest/90 backdrop-blur px-3 py-1.5 rounded-sm border border-outline-variant/50 font-label-caps text-primary text-xs shadow-sm">
               Vue Satellitaire 2D
@@ -131,7 +131,7 @@
             </div>
           </div>
           <!-- Point Cloud -->
-          <div class="relative h-[300px] md:h-[400px] rounded-xl overflow-hidden border border-outline-variant shadow-sm group">
+          <div class="relative h-[250px] md:h-[400px] rounded-xl overflow-hidden border border-outline-variant shadow-sm group">
             <img src="/images/field.png" alt="3D Point Cloud" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
             <div class="absolute top-4 right-4 bg-surface-container-lowest/90 backdrop-blur px-3 py-1.5 rounded-sm border border-outline-variant/50 font-label-caps text-primary text-xs shadow-sm">
               Modèle 3D / Nuage de Points
@@ -202,12 +202,12 @@
         <p class="font-body-md text-on-surface-variant mb-stack-md">
           Contactez nos ingénieurs géomaticiens pour définir la méthodologie d'acquisition adaptée aux contraintes de votre projet.
         </p>
-        <div class="flex flex-col sm:flex-row justify-center gap-4">
-          <NuxtLink to="/estimation" class="inline-flex items-center justify-center gap-2 bg-primary text-on-primary px-8 py-3 rounded-sm font-label-caps hover:bg-primary/90 transition-colors shadow-sm">
+        <div class="flex flex-col sm:flex-row justify-center gap-4 w-full">
+          <NuxtLink to="/estimation" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-primary text-on-primary px-8 py-4 sm:py-3 rounded-sm font-label-caps hover:bg-primary/90 transition-colors shadow-sm">
             Estimer mon projet
             <span class="material-symbols-outlined text-sm">arrow_forward</span>
           </NuxtLink>
-          <button class="bg-surface-container-lowest text-primary border border-outline-variant px-8 py-3 rounded-sm font-label-caps flex items-center justify-center gap-2 hover:bg-surface-container-low transition-colors shadow-sm">
+          <button class="w-full sm:w-auto bg-surface-container-lowest text-primary border border-outline-variant px-8 py-4 sm:py-3 rounded-sm font-label-caps flex items-center justify-center gap-2 hover:bg-surface-container-low transition-colors shadow-sm">
             <span class="material-symbols-outlined text-[18px]">download</span>
             Plaquette Technique
           </button>

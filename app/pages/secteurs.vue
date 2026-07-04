@@ -46,7 +46,7 @@
             </div>
           </div>
           <div class="order-1 md:order-2">
-            <div class="rounded-lg overflow-hidden border-t-4 border-secondary shadow-sm h-[400px]">
+            <div class="rounded-lg overflow-hidden border-t-4 border-secondary shadow-sm h-[250px] md:h-[400px]">
               <img src="/images/btp.png" alt="BTP & Infrastructures" class="w-full h-full object-cover filter grayscale-[30%]">
             </div>
           </div>
@@ -59,7 +59,7 @@
       <div class="max-w-container-max mx-auto">
         <div class="grid grid-cols-1 md:grid-cols-2 gap-stack-lg items-center">
           <div class="order-1 md:order-1">
-            <div class="rounded-lg overflow-hidden border-t-4 border-secondary shadow-sm h-[400px]">
+            <div class="rounded-lg overflow-hidden border-t-4 border-secondary shadow-sm h-[250px] md:h-[400px]">
               <img src="/images/mine.png" alt="Mines & Carrières" class="w-full h-full object-cover filter grayscale-[30%]">
             </div>
           </div>
@@ -124,7 +124,7 @@
             </div>
           </div>
           <div class="order-1 md:order-2">
-            <div class="rounded-lg overflow-hidden border-t-4 border-secondary shadow-sm h-[400px]">
+            <div class="rounded-lg overflow-hidden border-t-4 border-secondary shadow-sm h-[250px] md:h-[400px]">
               <img src="/images/urban.png" alt="Aménagement Urbain" class="w-full h-full object-cover filter grayscale-[30%]">
             </div>
           </div>
@@ -351,11 +351,11 @@
         <p class="font-body-lg text-body-lg text-primary-fixed-dim mb-stack-lg max-w-xl mx-auto">
           Découvrez comment notre expertise technique et nos solutions géospatiales peuvent optimiser la réalisation de vos ambitions.
         </p>
-        <div class="flex flex-col sm:flex-row justify-center gap-4">
-          <NuxtLink to="/estimation" class="inline-block text-center bg-secondary text-on-primary px-8 py-3 rounded-sm font-label-caps text-label-caps hover:bg-secondary/90 transition-colors shadow-sm">
+        <div class="flex flex-col sm:flex-row justify-center gap-4 w-full">
+          <NuxtLink to="/estimation" class="w-full sm:w-auto inline-block text-center bg-secondary text-on-primary px-8 py-4 sm:py-3 rounded-sm font-label-caps text-label-caps hover:bg-secondary/90 transition-colors shadow-sm">
             Estimer mon projet
           </NuxtLink>
-          <button class="bg-transparent text-primary-fixed border border-primary-fixed-dim px-8 py-3 rounded-sm font-label-caps text-label-caps hover:bg-surface-container-highest/10 transition-colors shadow-sm">
+          <button class="w-full sm:w-auto bg-transparent text-primary-fixed border border-primary-fixed-dim px-8 py-4 sm:py-3 rounded-sm font-label-caps text-label-caps hover:bg-surface-container-highest/10 transition-colors shadow-sm">
             Nous contacter
           </button>
         </div>

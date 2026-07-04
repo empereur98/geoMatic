@@ -18,12 +18,12 @@
           <p class="font-body-lg text-body-lg text-primary-fixed-dim max-w-2xl">
             Des données géospatiales précises aux infrastructures robustes. Nous allions technologie de pointe et ingénierie de terrain.
           </p>
-          <div class="pt-stack-sm flex flex-wrap gap-4">
-            <NuxtLink to="/estimation" class="inline-flex bg-secondary text-on-primary font-label-caps text-label-caps px-8 py-4 rounded-DEFAULT hover:bg-secondary/90 transition-colors items-center gap-2">
+          <div class="pt-stack-sm flex flex-col md:flex-row flex-wrap gap-4 w-full">
+            <NuxtLink to="/estimation" class="inline-flex justify-center w-full md:w-auto bg-secondary text-on-primary font-label-caps text-label-caps px-8 py-4 rounded-DEFAULT hover:bg-secondary/90 transition-colors items-center gap-2 shadow-sm">
               Démarrer mon estimation gratuite
               <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">arrow_forward</span>
             </NuxtLink>
-            <NuxtLink to="/solutions" class="border border-outline-variant text-on-primary font-label-caps text-label-caps px-8 py-4 rounded-DEFAULT hover:bg-on-primary/10 transition-colors">
+            <NuxtLink to="/solutions" class="border border-outline-variant text-center w-full md:w-auto text-on-primary font-label-caps text-label-caps px-8 py-4 rounded-DEFAULT hover:bg-on-primary/10 transition-colors">
               Découvrir nos solutions
             </NuxtLink>
           </div>
@@ -34,7 +34,7 @@
     <!-- Chiffres Clés -->
     <section class="py-stack-xl md:py-24 bg-surface-container-lowest border-b border-outline-variant/30">
       <div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
-        <div class="grid grid-cols-2 md:grid-cols-4 gap-gutter divide-x divide-outline-variant/30">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-y-12 md:gap-y-0 gap-x-gutter md:divide-x md:divide-outline-variant/30">
           <div class="text-center px-4">
             <div class="font-headline-md text-headline-md text-secondary mb-2">250+</div>
             <div class="font-label-caps text-label-caps text-on-surface-variant">Projets Livrés</div>
@@ -108,7 +108,7 @@
         </div>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
           <!-- BTP Card -->
-          <div class="bento-card group relative bg-surface-container-lowest rounded-lg border border-outline-variant overflow-hidden flex flex-col h-[400px]">
+          <div class="bento-card group relative bg-surface-container-lowest rounded-lg border border-outline-variant overflow-hidden flex flex-col h-[380px] md:h-[400px]">
             <div class="absolute top-0 left-0 w-full h-1 bg-secondary z-10 opacity-0 group-hover:opacity-100 transition-opacity"></div>
             <div class="h-1/2 relative overflow-hidden">
               <img alt="BTP Infrastructure" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" src="/images/btp.png"/>
@@ -124,7 +124,7 @@
           </div>
 
           <!-- Mines Card -->
-          <div class="bento-card group relative bg-surface-container-lowest rounded-lg border border-outline-variant overflow-hidden flex flex-col h-[400px]">
+          <div class="bento-card group relative bg-surface-container-lowest rounded-lg border border-outline-variant overflow-hidden flex flex-col h-[380px] md:h-[400px]">
             <div class="absolute top-0 left-0 w-full h-1 bg-secondary z-10 opacity-0 group-hover:opacity-100 transition-opacity"></div>
             <div class="h-1/2 relative overflow-hidden">
               <img alt="Mines & Carrières" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" src="/images/mine.png"/>
@@ -140,7 +140,7 @@
           </div>
 
           <!-- Aménagement Card -->
-          <div class="bento-card group relative bg-surface-container-lowest rounded-lg border border-outline-variant overflow-hidden flex flex-col h-[400px]">
+          <div class="bento-card group relative bg-surface-container-lowest rounded-lg border border-outline-variant overflow-hidden flex flex-col h-[380px] md:h-[400px]">
             <div class="absolute top-0 left-0 w-full h-1 bg-secondary z-10 opacity-0 group-hover:opacity-100 transition-opacity"></div>
             <div class="h-1/2 relative overflow-hidden">
               <img alt="Aménagement Urbain" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" src="/images/urban.png"/>
@@ -166,9 +166,9 @@
           <p class="font-body-md text-body-md text-on-surface-variant">L'ingénierie de précision exige les meilleurs outils. Nous investissons continuellement dans les technologies de pointe pour vos projets.</p>
         </div>
         
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 h-[600px]">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 md:h-[600px]">
           <!-- Grand format gauche -->
-          <div class="md:col-span-2 relative rounded-xl overflow-hidden group">
+          <div class="md:col-span-2 relative rounded-xl overflow-hidden group h-[350px] md:h-auto">
             <img src="/images/scanner.png" alt="Scanner 3D" class="w-full h-full object-cover filter grayscale-[30%] group-hover:scale-105 transition-transform duration-700">
             <div class="absolute inset-0 bg-gradient-to-t from-primary/90 via-transparent to-transparent"></div>
             <div class="absolute bottom-6 left-6">
@@ -178,7 +178,7 @@
           </div>
           <!-- Colonne droite avec deux petites images -->
           <div class="grid grid-rows-2 gap-4">
-            <div class="relative rounded-xl overflow-hidden group">
+            <div class="relative rounded-xl overflow-hidden group h-[250px] md:h-auto">
               <img src="/images/drone.png" alt="Drone topographique" class="w-full h-full object-cover filter grayscale-[30%] group-hover:scale-105 transition-transform duration-700">
               <div class="absolute inset-0 bg-gradient-to-t from-primary/90 via-transparent to-transparent"></div>
               <div class="absolute bottom-4 left-4">
@@ -186,7 +186,7 @@
                 <h3 class="font-headline-sm text-headline-sm text-on-primary">Photogrammétrie</h3>
               </div>
             </div>
-            <div class="relative rounded-xl overflow-hidden group">
+            <div class="relative rounded-xl overflow-hidden group h-[250px] md:h-auto">
               <img src="/images/equipment.png" alt="Équipement optique" class="w-full h-full object-cover filter grayscale-[30%] group-hover:scale-105 transition-transform duration-700">
               <div class="absolute inset-0 bg-gradient-to-t from-primary/90 via-transparent to-transparent"></div>
               <div class="absolute bottom-4 left-4">
@@ -218,14 +218,14 @@
           
           <!-- Étape 1 -->
           <div class="grid grid-cols-1 md:grid-cols-2 gap-stack-lg items-center">
-            <div class="relative h-[400px] rounded-xl overflow-hidden shadow-lg order-2 md:order-1 group">
+            <div class="relative h-[400px] rounded-xl overflow-hidden shadow-lg order-1 md:order-1 group">
               <img src="/images/field.png" alt="Acquisition sur le terrain" class="w-full h-full object-cover filter grayscale-[20%] group-hover:scale-105 transition-transform duration-700">
               <div class="absolute inset-0 bg-primary/20 mix-blend-multiply"></div>
               <div class="absolute top-6 left-6 bg-surface-container-lowest text-primary font-mono-data text-mono-data px-3 py-1 border border-outline-variant rounded-sm shadow-sm">
                 PHASE 01
               </div>
             </div>
-            <div class="order-1 md:order-2 md:pl-12">
+            <div class="order-2 md:order-2 md:pl-12">
               <h3 class="font-headline-sm text-headline-sm text-primary mb-4">Acquisition des Données</h3>
               <p class="font-body-md text-body-md text-on-surface-variant mb-6">
                 Déploiement sur site de nos équipes topographiques. Utilisation de drones photogrammétriques et de scanners LiDAR pour capturer la réalité du terrain avec une résolution sub-centimétrique.
@@ -243,25 +243,23 @@
 
           <!-- Étape 2 -->
           <div class="grid grid-cols-1 md:grid-cols-2 gap-stack-lg items-center">
-            <div class="order-1 md:order-1 md:pr-12 text-left md:text-right">
+            <div class="order-2 md:order-1 md:pr-12 text-left md:text-right">
               <h3 class="font-headline-sm text-headline-sm text-primary mb-4">Modélisation & Ingénierie</h3>
               <p class="font-body-md text-body-md text-on-surface-variant mb-6">
                 Traitement des données brutes en bureau d'études. Création de Modèles Numériques de Terrain (MNT) et conception d'infrastructures optimisées via nos logiciels spécialisés.
               </p>
               <ul class="space-y-3 flex flex-col md:items-end">
-                <li class="flex items-center gap-3 font-body-sm text-body-sm text-on-surface-variant flex-row-reverse md:flex-row">
-                  <span class="hidden md:inline font-body-sm text-body-sm text-on-surface-variant">Conception assistée (CAO/DAO)</span>
+                <li class="flex items-center gap-3 font-body-sm text-body-sm text-on-surface-variant flex-row md:flex-row-reverse">
                   <span class="material-symbols-outlined text-secondary text-[18px]">adjust</span>
-                  <span class="md:hidden font-body-sm text-body-sm text-on-surface-variant">Conception assistée (CAO/DAO)</span>
+                  <span>Conception assistée (CAO/DAO)</span>
                 </li>
-                <li class="flex items-center gap-3 font-body-sm text-body-sm text-on-surface-variant flex-row-reverse md:flex-row">
-                  <span class="hidden md:inline font-body-sm text-body-sm text-on-surface-variant">Calculs de cubatures précis</span>
+                <li class="flex items-center gap-3 font-body-sm text-body-sm text-on-surface-variant flex-row md:flex-row-reverse">
                   <span class="material-symbols-outlined text-secondary text-[18px]">adjust</span>
-                  <span class="md:hidden font-body-sm text-body-sm text-on-surface-variant">Calculs de cubatures précis</span>
+                  <span>Calculs de cubatures précis</span>
                 </li>
               </ul>
             </div>
-            <div class="relative h-[400px] rounded-xl overflow-hidden shadow-lg order-2 md:order-2 group">
+            <div class="relative h-[400px] rounded-xl overflow-hidden shadow-lg order-1 md:order-2 group">
               <img src="/images/software.png" alt="Modélisation logicielle" class="w-full h-full object-cover filter grayscale-[20%] group-hover:scale-105 transition-transform duration-700">
               <div class="absolute inset-0 bg-primary/20 mix-blend-multiply"></div>
               <div class="absolute top-6 right-6 md:left-6 md:right-auto bg-surface-container-lowest text-primary font-mono-data text-mono-data px-3 py-1 border border-outline-variant rounded-sm shadow-sm">
@@ -272,14 +270,14 @@
 
           <!-- Étape 3 -->
           <div class="grid grid-cols-1 md:grid-cols-2 gap-stack-lg items-center">
-            <div class="relative h-[400px] rounded-xl overflow-hidden shadow-lg order-2 md:order-1 group">
+            <div class="relative h-[400px] rounded-xl overflow-hidden shadow-lg order-1 md:order-1 group">
               <img src="/images/execution.png" alt="Exécution des travaux" class="w-full h-full object-cover filter grayscale-[20%] group-hover:scale-105 transition-transform duration-700">
               <div class="absolute inset-0 bg-primary/20 mix-blend-multiply"></div>
               <div class="absolute top-6 left-6 bg-surface-container-lowest text-primary font-mono-data text-mono-data px-3 py-1 border border-outline-variant rounded-sm shadow-sm">
                 PHASE 03
               </div>
             </div>
-            <div class="order-1 md:order-2 md:pl-12">
+            <div class="order-2 md:order-2 md:pl-12">
               <h3 class="font-headline-sm text-headline-sm text-primary mb-4">Exécution & Suivi</h3>
               <p class="font-body-md text-body-md text-on-surface-variant mb-6">
                 Retour sur le terrain pour l'implantation précise des plans. Suivi rigoureux de l'avancement des travaux et vérification de la conformité géométrique des ouvrages.
@@ -357,11 +355,11 @@
         <p class="font-body-lg text-body-lg text-primary-fixed-dim mb-stack-lg max-w-xl mx-auto">
           Engagez nos équipes pour vos projets d'infrastructure les plus critiques. Obtenez une consultation technique pour évaluer vos besoins en données.
         </p>
-        <div class="flex flex-col sm:flex-row justify-center gap-4">
-          <NuxtLink to="/contact" class="bg-secondary text-on-primary px-8 py-4 rounded-sm font-label-caps text-label-caps hover:bg-secondary/90 transition-colors shadow-sm">
+        <div class="flex flex-col sm:flex-row justify-center gap-4 w-full">
+          <NuxtLink to="/contact" class="bg-secondary text-on-primary text-center px-8 py-4 md:py-4 w-full md:w-auto rounded-sm font-label-caps text-label-caps hover:bg-secondary/90 transition-colors shadow-sm">
             Demander un devis
           </NuxtLink>
-          <NuxtLink to="/contact" class="bg-transparent text-primary-fixed border border-outline-variant/30 px-8 py-4 rounded-sm font-label-caps text-label-caps hover:bg-surface-container-highest/10 transition-colors shadow-sm">
+          <NuxtLink to="/contact" class="bg-transparent text-primary-fixed border border-outline-variant/30 text-center px-8 py-4 md:py-4 w-full md:w-auto rounded-sm font-label-caps text-label-caps hover:bg-surface-container-highest/10 transition-colors shadow-sm">
             Nous contacter
           </NuxtLink>
         </div>

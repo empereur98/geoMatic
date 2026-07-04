@@ -17,11 +17,11 @@
           <p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">
             Acquisition, traitement et modélisation de données géospatiales haute précision. Nous déployons des technologies de pointe (Drones, LiDAR, SIG) pour cartographier et analyser vos territoires avec une exactitude millimétrique.
           </p>
-          <div class="flex flex-wrap gap-4 pt-stack-sm">
-            <NuxtLink to="/estimation" class="bg-primary text-on-primary px-6 py-3 rounded-DEFAULT font-label-caps text-label-caps hover:bg-primary-container transition-colors shadow-sm">
+          <div class="flex flex-col sm:flex-row gap-4 pt-stack-sm w-full">
+            <NuxtLink to="/estimation" class="w-full sm:w-auto text-center bg-primary text-on-primary px-6 py-4 sm:py-3 rounded-DEFAULT font-label-caps text-label-caps hover:bg-primary-container transition-colors shadow-sm">
               Voir nos équipements
             </NuxtLink>
-            <NuxtLink to="/projets" class="bg-transparent text-secondary border border-secondary px-6 py-3 rounded-DEFAULT font-label-caps text-label-caps hover:bg-secondary/5 transition-colors">
+            <NuxtLink to="/projets" class="w-full sm:w-auto text-center bg-transparent text-secondary border border-secondary px-6 py-4 sm:py-3 rounded-DEFAULT font-label-caps text-label-caps hover:bg-secondary/5 transition-colors">
               Cas d'études
             </NuxtLink>
           </div>
@@ -339,11 +339,11 @@
         <p class="font-body-md text-body-md text-on-surface-variant mb-stack-lg">
           Contactez nos ingénieurs géomaticiens pour définir la méthodologie d'acquisition adaptée aux contraintes de votre projet.
         </p>
-        <div class="flex flex-col sm:flex-row justify-center gap-4">
-          <NuxtLink to="/estimation" class="bg-primary text-on-primary px-8 py-4 rounded-DEFAULT font-label-caps text-label-caps hover:bg-primary-container transition-colors shadow-sm flex items-center justify-center">
+        <div class="flex flex-col sm:flex-row justify-center gap-4 w-full">
+          <NuxtLink to="/estimation" class="w-full sm:w-auto bg-primary text-on-primary px-8 py-4 rounded-DEFAULT font-label-caps text-label-caps hover:bg-primary-container transition-colors shadow-sm flex items-center justify-center">
             Estimer mon projet <span class="material-symbols-outlined ml-2 text-[18px]">arrow_forward</span>
           </NuxtLink>
-          <button class="bg-surface-container-lowest text-on-surface border border-outline-variant px-8 py-4 rounded-DEFAULT font-label-caps text-label-caps hover:bg-surface-container-low transition-colors flex items-center justify-center">
+          <button class="w-full sm:w-auto bg-surface-container-lowest text-on-surface border border-outline-variant px-8 py-4 rounded-DEFAULT font-label-caps text-label-caps hover:bg-surface-container-low transition-colors flex items-center justify-center">
             <span class="material-symbols-outlined mr-2 text-[18px]">download</span> Plaquette Technique
           </button>
         </div>

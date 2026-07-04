@@ -24,8 +24,8 @@
           <p class="font-body-lg text-body-lg text-primary-fixed-dim max-w-2xl mb-stack-lg">
             Maîtrise d'œuvre et ingénierie de précision pour vos infrastructures routières, hydrauliques et bâtiments.
           </p>
-          <div>
-            <button class="bg-secondary text-on-primary px-8 py-3 rounded-sm font-label-caps text-label-caps hover:bg-secondary/90 transition-colors shadow-sm">
+          <div class="w-full">
+            <button class="w-full sm:w-auto bg-secondary text-on-primary px-8 py-4 sm:py-3 rounded-sm font-label-caps text-label-caps hover:bg-secondary/90 transition-colors shadow-sm">
               Découvrir l'Approche
             </button>
           </div>
@@ -126,7 +126,7 @@
           </div>
           
           <!-- Right: Image -->
-          <div class="relative rounded-xl overflow-hidden border border-outline-variant h-[400px] md:h-[500px]">
+          <div class="relative rounded-xl overflow-hidden border border-outline-variant h-[250px] md:h-[500px]">
             <img src="/images/execution.png" alt="Construction Methodology" class="w-full h-full object-cover">
             <div class="absolute bottom-0 left-0 right-0 bg-primary/90 backdrop-blur-sm p-4 flex items-center gap-3">
               <span class="material-symbols-outlined text-secondary">memory</span>
@@ -148,11 +148,11 @@
         <p class="font-body-lg text-body-lg text-primary-fixed-dim mb-stack-lg max-w-xl mx-auto">
           Sollicitez notre expertise d'ingénierie pour sécuriser et optimiser vos projets d'infrastructure.
         </p>
-        <div class="flex flex-col sm:flex-row justify-center gap-4">
-          <NuxtLink to="/estimation" class="inline-block bg-secondary text-on-primary px-8 py-3 rounded-sm font-label-caps text-label-caps hover:bg-secondary/90 transition-colors shadow-sm text-center">
+        <div class="flex flex-col sm:flex-row justify-center gap-4 w-full">
+          <NuxtLink to="/estimation" class="w-full sm:w-auto inline-block bg-secondary text-on-primary px-8 py-4 sm:py-3 rounded-sm font-label-caps text-label-caps hover:bg-secondary/90 transition-colors shadow-sm text-center">
             Estimer mon projet
           </NuxtLink>
-          <button class="bg-transparent text-secondary border border-secondary px-8 py-3 rounded-sm font-label-caps text-label-caps hover:bg-secondary/10 transition-colors shadow-sm">
+          <button class="w-full sm:w-auto bg-transparent text-secondary border border-secondary px-8 py-4 sm:py-3 rounded-sm font-label-caps text-label-caps hover:bg-secondary/10 transition-colors shadow-sm text-center">
             Consulter nos réalisations
           </button>
         </div>

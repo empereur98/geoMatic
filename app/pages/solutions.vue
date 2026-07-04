@@ -22,11 +22,11 @@
           <p class="text-body-lg font-body-lg text-on-primary-container max-w-2xl mx-auto mb-stack-lg">
               Maîtriser la complexité spatiale par la technologie. Nous combinons expertise terrain et intelligence géospatiale pour vos projets les plus ambitieux.
           </p>
-          <div class="flex flex-col md:flex-row gap-stack-md justify-center">
-            <NuxtLink to="/estimation" class="bg-secondary text-on-primary px-stack-lg py-stack-sm rounded-sm font-label-caps text-label-caps transition-all hover:bg-on-secondary-container">
+          <div class="flex flex-col sm:flex-row gap-stack-md justify-center w-full">
+            <NuxtLink to="/estimation" class="w-full sm:w-auto text-center bg-secondary text-on-primary px-stack-lg py-stack-sm rounded-sm font-label-caps text-label-caps transition-all hover:bg-on-secondary-container">
                 Démarrer mon estimation gratuite
             </NuxtLink>
-            <NuxtLink to="#expertises" class="border border-outline-variant text-on-primary px-stack-lg py-stack-sm rounded-sm font-label-caps text-label-caps hover:bg-white/10 transition-all">
+            <NuxtLink to="#expertises" class="w-full sm:w-auto text-center border border-outline-variant text-on-primary px-stack-lg py-stack-sm rounded-sm font-label-caps text-label-caps hover:bg-white/10 transition-all">
                 Nos Expertises
             </NuxtLink>
           </div>
@@ -198,11 +198,11 @@
       <!-- CTA Section -->
       <section class="max-w-[1280px] mx-auto px-margin-mobile md:px-margin-desktop py-stack-xl">
         <div class="bg-surface-container-highest p-stack-xl border border-outline-variant flex flex-col md:flex-row justify-between items-center gap-stack-lg">
-          <div class="max-w-2xl">
+          <div class="max-w-2xl text-center md:text-left">
             <h3 class="text-headline-md font-headline-md mb-stack-sm">Prêt à sécuriser vos projets d'ingénierie ?</h3>
             <p class="text-body-md font-body-md text-on-surface-variant">Nos experts sont à votre disposition pour une consultation technique personnalisée. Recevez une étude de faisabilité détaillée sous 48h.</p>
           </div>
-          <NuxtLink to="/contact" class="bg-primary text-on-primary px-stack-xl py-stack-sm rounded-sm font-label-caps text-label-caps hover:bg-secondary transition-all shrink-0">
+          <NuxtLink to="/contact" class="w-full md:w-auto text-center bg-primary text-on-primary px-stack-xl py-stack-sm rounded-sm font-label-caps text-label-caps hover:bg-secondary transition-all shrink-0">
               Contacter un expert
           </NuxtLink>
         </div>

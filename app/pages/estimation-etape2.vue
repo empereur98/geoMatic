@@ -169,11 +169,11 @@ const projectTypeHint = computed(() => {
         </div>
 
         <!-- Action Buttons -->
-        <div class="w-full max-w-4xl flex justify-between items-center mt-stack-md">
-            <NuxtLink to="/estimation" class="px-6 py-3 border border-outline-variant text-primary font-label-caps text-label-caps rounded-sm hover:bg-surface-container-low transition-colors flex items-center gap-2">
-                <span class="material-symbols-outlined text-sm">arrow_back</span> Précédent
+        <div class="w-full max-w-4xl flex flex-col-reverse sm:flex-row justify-between items-center gap-4 mt-stack-md">
+            <NuxtLink to="/estimation" class="w-full sm:w-auto justify-center px-6 py-4 sm:py-3 border border-outline-variant text-primary font-label-caps text-label-caps rounded-sm hover:bg-surface-container-low transition-colors flex items-center gap-2">
+                <span class="material-symbols-outlined text-[18px]">arrow_back</span> Précédent
             </NuxtLink>
-            <NuxtLink to="/estimation-etape3" class="px-6 py-3 bg-primary text-on-primary font-label-caps text-label-caps rounded-sm hover:bg-opacity-90 transition-colors flex items-center gap-2 shadow-sm inline-flex">
+            <NuxtLink to="/estimation-etape3" class="w-full sm:w-auto justify-center px-6 py-4 sm:py-3 bg-primary text-on-primary font-label-caps text-label-caps rounded-sm hover:bg-opacity-90 transition-colors flex items-center gap-2 shadow-sm inline-flex">
                 Continuer <span class="material-symbols-outlined text-[18px] group-hover:translate-x-1 transition-transform" data-icon="arrow_forward">arrow_forward</span>
             </NuxtLink>
         </div>

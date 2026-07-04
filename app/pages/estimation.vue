@@ -144,12 +144,16 @@ const canContinue = computed(() => form.value.projectType !== null && form.value
                     </div>
                     
                     <!-- Navigation Buttons -->
-                    <div class="flex justify-between items-center pt-4">
-                        <button class="px-6 py-3 border border-outline-variant rounded-sm font-label-caps text-label-caps text-on-surface hover:bg-surface-container-low transition-colors disabled:opacity-50" disabled>Précédent</button>
+                    <div class="flex flex-col-reverse sm:flex-row justify-between items-center gap-4 pt-4 w-full">
+                        <NuxtLink to="/solutions" class="w-full sm:w-auto justify-center px-6 py-4 sm:py-3 border border-outline-variant text-primary font-label-caps text-label-caps rounded-sm hover:bg-surface-container-low transition-colors inline-flex items-center space-x-2">
+                            <span class="material-symbols-outlined text-[18px]">arrow_back</span>
+                            <span>Précédent</span>
+                        </NuxtLink>
+                        
                         <NuxtLink 
                             :to="canContinue ? '/estimation-etape2' : ''" 
                             :class="[
-                                'px-6 py-3 rounded-sm font-label-caps text-label-caps flex items-center space-x-2 transition-colors inline-flex',
+                                'w-full sm:w-auto justify-center px-6 py-4 sm:py-3 rounded-sm font-label-caps text-label-caps flex items-center space-x-2 transition-colors inline-flex',
                                 canContinue ? 'bg-primary text-on-primary hover:bg-secondary cursor-pointer' : 'bg-surface-variant text-on-surface-variant opacity-50 cursor-not-allowed'
                             ]"
                             @click="(e) => { if (!canContinue) e.preventDefault() }"

@@ -173,11 +173,11 @@ const form = useState('estimation-form', () => ({
         </section>
 
         <!-- Navigation Actions -->
-        <div class="flex justify-between items-center border-t border-outline-variant pt-stack-md mt-stack-xl">
-            <NuxtLink to="/estimation-etape2" class="px-6 py-3 border border-outline-variant rounded-sm text-on-surface font-label-caps text-label-caps hover:bg-surface-container-low transition-colors duration-200">
+        <div class="flex flex-col-reverse sm:flex-row justify-between items-center gap-4 border-t border-outline-variant pt-stack-md mt-stack-xl w-full">
+            <NuxtLink to="/estimation-etape2" class="w-full sm:w-auto text-center px-6 py-4 sm:py-3 border border-outline-variant rounded-sm text-on-surface font-label-caps text-label-caps hover:bg-surface-container-low transition-colors duration-200">
                 Précédent
             </NuxtLink>
-            <NuxtLink to="/estimation-etape4" class="px-8 py-3 bg-primary text-on-primary rounded-sm font-label-caps text-label-caps hover:bg-inverse-surface transition-colors duration-200 shadow-sm flex items-center gap-2 group inline-flex">
+            <NuxtLink to="/estimation-etape4" class="w-full sm:w-auto justify-center px-8 py-4 sm:py-3 bg-primary text-on-primary rounded-sm font-label-caps text-label-caps hover:bg-inverse-surface transition-colors duration-200 shadow-sm flex items-center gap-2 group inline-flex">
                 Continuer
                 <span class="material-symbols-outlined text-[18px] group-hover:translate-x-1 transition-transform" data-icon="arrow_forward">arrow_forward</span>
             </NuxtLink>

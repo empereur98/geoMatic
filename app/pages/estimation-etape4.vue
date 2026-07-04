@@ -174,12 +174,12 @@ const formattedDeliverables = computed(() => {
                         <label class="block font-label-caps text-label-caps text-on-surface-variant mb-stack-xs transition-colors" for="notes">Additional Project Notes (Optional)</label>
                         <textarea v-model="contact.notes" class="w-full bg-surface-bright border border-outline-variant rounded-DEFAULT px-4 py-3 font-body-md text-on-surface focus:border-secondary focus:ring-1 focus:ring-secondary outline-none transition-colors resize-none" id="notes" rows="4"></textarea>
                     </div>
-                    <div class="pt-stack-xs flex items-center justify-between border-t border-outline-variant mt-stack-md">
-                        <NuxtLink to="/estimation-etape3" class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors flex items-center gap-1">
+                    <div class="pt-stack-xs flex flex-col-reverse sm:flex-row items-center justify-between gap-4 border-t border-outline-variant mt-stack-md w-full">
+                        <NuxtLink to="/estimation-etape3" class="w-full sm:w-auto justify-center font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors flex items-center gap-1 py-4 sm:py-0">
                             <span class="material-symbols-outlined text-[18px]">arrow_back</span>
                             Back to Services
                         </NuxtLink>
-                        <button :disabled="isSubmitting" class="px-6 py-3 bg-primary text-on-primary font-label-caps text-label-caps rounded-DEFAULT hover:bg-inverse-surface transition-all flex items-center gap-2 shadow-sm hover:shadow-md disabled:opacity-50 cursor-pointer" type="submit">
+                        <button :disabled="isSubmitting" class="w-full sm:w-auto justify-center px-6 py-4 sm:py-3 bg-primary text-on-primary font-label-caps text-label-caps rounded-DEFAULT hover:bg-inverse-surface transition-all flex items-center gap-2 shadow-sm hover:shadow-md disabled:opacity-50 cursor-pointer" type="submit">
                             {{ isSubmitting ? 'Envoi...' : 'Soumettre la Demande' }}
                             <span v-if="!isSubmitting" class="material-symbols-outlined text-[18px]">send</span>
                             <span v-else class="material-symbols-outlined text-[18px] animate-spin">sync</span>

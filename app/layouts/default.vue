@@ -40,18 +40,20 @@ const toggleMobileMenu = () => {
         </div>
 
         <!-- Mobile Nav Overlay -->
-        <div v-if="isMobileMenuOpen" class="md:hidden fixed inset-0 bg-surface z-40 flex flex-col items-center justify-center space-y-8">
-            <nav class="flex flex-col items-center gap-6 font-headline-sm text-headline-sm w-full px-8">
-                <NuxtLink class="nav-link w-full text-center py-4" to="/" @click="toggleMobileMenu">Accueil</NuxtLink>
-                <NuxtLink class="nav-link w-full text-center py-4" to="/secteurs" @click="toggleMobileMenu">Secteurs</NuxtLink>
-                <NuxtLink class="nav-link w-full text-center py-4" to="/expertises" @click="toggleMobileMenu">Expertises</NuxtLink>
-                <NuxtLink class="nav-link w-full text-center py-4" to="/projets" @click="toggleMobileMenu">Projets</NuxtLink>
-                <NuxtLink class="nav-link w-full text-center py-4" to="/a-propos" @click="toggleMobileMenu">À Propos</NuxtLink>
-            </nav>
-            <NuxtLink to="/contact" @click="toggleMobileMenu" class="bg-primary text-on-primary font-body-lg text-body-lg px-8 py-4 rounded-lg hover:bg-on-primary-fixed-variant transition-colors mt-8">
-                Contact Us
-            </NuxtLink>
-        </div>
+        <Transition name="fade">
+            <div v-if="isMobileMenuOpen" class="md:hidden fixed inset-0 backdrop-blur-md bg-surface/95 z-40 flex flex-col items-center justify-center space-y-8 h-screen w-screen">
+                <nav class="flex flex-col items-center gap-4 font-headline-md text-headline-md w-full px-8">
+                    <NuxtLink class="nav-link-mobile w-full text-center py-4" to="/" @click="toggleMobileMenu">Accueil</NuxtLink>
+                    <NuxtLink class="nav-link-mobile w-full text-center py-4" to="/secteurs" @click="toggleMobileMenu">Secteurs</NuxtLink>
+                    <NuxtLink class="nav-link-mobile w-full text-center py-4" to="/expertises" @click="toggleMobileMenu">Expertises</NuxtLink>
+                    <NuxtLink class="nav-link-mobile w-full text-center py-4" to="/projets" @click="toggleMobileMenu">Projets</NuxtLink>
+                    <NuxtLink class="nav-link-mobile w-full text-center py-4" to="/a-propos" @click="toggleMobileMenu">À Propos</NuxtLink>
+                </nav>
+                <NuxtLink to="/contact" @click="toggleMobileMenu" class="bg-primary text-on-primary font-body-lg text-body-lg w-[80%] text-center py-4 rounded-lg hover:bg-primary/90 shadow-lg transition-colors mt-8">
+                    Contactez-nous
+                </NuxtLink>
+            </div>
+        </Transition>
     </header>
     <main>
       <slot />
@@ -87,8 +89,8 @@ const toggleMobileMenu = () => {
             </li>
           </ul>
         </div>
-        <div class="space-y-stack-sm flex flex-col md:items-end justify-center">
-          <button class="bg-primary text-on-primary font-label-caps text-label-caps px-6 py-3 rounded-DEFAULT hover:bg-primary-container transition-colors">
+        <div class="space-y-stack-sm flex flex-col md:items-end justify-center mt-stack-md md:mt-0 pt-6 md:pt-0 border-t border-outline-variant/30 md:border-none">
+          <button class="w-full md:w-auto bg-primary text-on-primary font-label-caps text-label-caps px-6 py-4 md:py-3 rounded-DEFAULT hover:bg-primary-container transition-colors shadow-sm">
             Espace Client
           </button>
         </div>
@@ -103,5 +105,23 @@ const toggleMobileMenu = () => {
 }
 .nav-link.router-link-active {
   @apply text-secondary border-secondary rounded-none bg-transparent hover:bg-transparent;
+}
+.nav-link-mobile {
+  @apply text-on-surface-variant hover:text-primary transition-colors duration-200 cursor-pointer rounded-lg hover:bg-surface-container-low;
+}
+.nav-link-mobile.router-link-active {
+  @apply text-secondary font-bold bg-secondary/10;
+}
+
+/* Transitions pour le menu mobile */
+.fade-enter-active,
+.fade-leave-active {
+  transition: opacity 0.3s ease, backdrop-filter 0.3s ease;
+}
+
+.fade-enter-from,
+.fade-leave-to {
+  opacity: 0;
+  backdrop-filter: blur(0px);
 }
 </style>

@@ -180,11 +180,11 @@
         <p class="font-body-lg text-body-lg text-primary-fixed-dim mb-stack-lg max-w-xl mx-auto">
           Engagez nos équipes pour vos projets d'infrastructure les plus critiques. Obtenez une consultation technique pour évaluer vos besoins en données.
         </p>
-        <div class="flex flex-col sm:flex-row justify-center gap-4">
-          <button class="bg-secondary text-on-primary px-8 py-3 rounded-sm font-label-caps text-label-caps hover:bg-secondary/90 transition-colors shadow-sm uppercase">
+        <div class="flex flex-col sm:flex-row justify-center gap-4 w-full">
+          <button class="w-full md:w-auto bg-secondary text-on-primary px-8 py-4 md:py-3 rounded-sm font-label-caps text-label-caps hover:bg-secondary/90 transition-colors shadow-sm uppercase">
             Demander un devis
           </button>
-          <button class="bg-transparent text-primary-fixed border border-outline-variant/30 px-8 py-3 rounded-sm font-label-caps text-label-caps hover:bg-surface-container-highest/10 transition-colors shadow-sm uppercase">
+          <button class="w-full md:w-auto bg-transparent text-primary-fixed border border-outline-variant/30 px-8 py-4 md:py-3 rounded-sm font-label-caps text-label-caps hover:bg-surface-container-highest/10 transition-colors shadow-sm uppercase">
             Contacter l'équipe
           </button>
         </div>
