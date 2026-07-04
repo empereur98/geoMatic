@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+
+<html class="light" lang="fr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Expertise - Géomatique | Global Service Corporation</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=JetBrains+Mono:wght@400&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary-fixed": "#001c3a",
+                        "tertiary-fixed-dim": "#76d6d5",
+                        "on-error": "#ffffff",
+                        "tertiary-fixed": "#93f2f2",
+                        "inverse-primary": "#afc8f0",
+                        "secondary-container": "#76f3ea",
+                        "secondary-fixed-dim": "#59dad1",
+                        "surface-container-low": "#f3f4f5",
+                        "inverse-on-surface": "#f0f1f2",
+                        "secondary-fixed": "#79f6ed",
+                        "secondary": "#006a65",
+                        "surface-container-lowest": "#ffffff",
+                        "on-secondary-fixed-variant": "#00504c",
+                        "outline-variant": "#c4c6cf",
+                        "on-secondary-container": "#006f69",
+                        "surface-dim": "#d9dadb",
+                        "inverse-surface": "#2e3132",
+                        "on-error-container": "#93000a",
+                        "error": "#ba1a1a",
+                        "tertiary-container": "#002323",
+                        "on-tertiary-container": "#2c9494",
+                        "on-primary": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "on-surface-variant": "#43474e",
+                        "surface-container": "#edeeef",
+                        "on-surface": "#191c1d",
+                        "on-primary-container": "#6f88ad",
+                        "primary-fixed-dim": "#afc8f0",
+                        "on-background": "#191c1d",
+                        "on-secondary-fixed": "#00201e",
+                        "surface-container-high": "#e7e8e9",
+                        "error-container": "#ffdad6",
+                        "tertiary": "#000707",
+                        "primary": "#000613",
+                        "surface-container-highest": "#e1e3e4",
+                        "surface-bright": "#f8f9fa",
+                        "surface-tint": "#476083",
+                        "surface": "#f8f9fa",
+                        "on-primary-fixed-variant": "#2f486a",
+                        "on-secondary": "#ffffff",
+                        "background": "#f8f9fa",
+                        "primary-container": "#001f3f",
+                        "on-tertiary-fixed-variant": "#004f4f",
+                        "on-tertiary-fixed": "#002020",
+                        "surface-variant": "#e1e3e4",
+                        "primary-fixed": "#d4e3ff",
+                        "outline": "#74777f"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "margin-mobile": "16px",
+                        "stack-xs": "4px",
+                        "stack-lg": "48px",
+                        "stack-sm": "12px",
+                        "container-max": "1280px",
+                        "margin-desktop": "48px",
+                        "gutter": "24px",
+                        "base": "8px",
+                        "stack-md": "24px"
+                    },
+                    "fontFamily": {
+                        "display-lg-mobile": ["Inter"],
+                        "mono-data": ["JetBrains Mono"],
+                        "headline-sm": ["Inter"],
+                        "body-md": ["Inter"],
+                        "label-caps": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "body-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "display-lg-mobile": ["32px", { "lineHeight": "40px", "fontWeight": "700" }],
+                        "mono-data": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "headline-sm": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "label-caps": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "700" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "headline-md": ["32px", { "lineHeight": "40px", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .icon-filled {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .tech-grid {
+            background-image: linear-gradient(to right, #e2e8f0 1px, transparent 1px),
+                              linear-gradient(to bottom, #e2e8f0 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md antialiased overflow-x-hidden">
+<!-- TopNavBar -->
+<header class="bg-surface dark:bg-on-background docked full-width top-0 sticky border-b border-outline-variant dark:border-outline z-50">
+<div class="flex justify-between items-center w-full px-margin-mobile md:px-margin-desktop py-4 max-w-container-max mx-auto">
+<div class="text-body-lg font-display-lg-mobile md:font-display-lg font-bold text-primary dark:text-primary-fixed tracking-tight">
+                Global Service Corporation
+            </div>
+<nav class="hidden md:flex space-x-8 items-center">
+<a class="text-on-surface-variant dark:text-outline-variant hover:text-primary transition-colors font-label-caps text-label-caps hover:bg-surface-container-low dark:hover:bg-surface-container-highest px-3 py-2 rounded-DEFAULT" href="#">Accueil</a>
+<a class="text-secondary dark:text-secondary-fixed font-bold border-b-2 border-secondary font-label-caps text-label-caps hover:bg-surface-container-low dark:hover:bg-surface-container-highest px-3 py-2 scale-95 duration-100" href="#">Expertises</a>
+<a class="text-on-surface-variant dark:text-outline-variant hover:text-primary transition-colors font-label-caps text-label-caps hover:bg-surface-container-low dark:hover:bg-surface-container-highest px-3 py-2 rounded-DEFAULT" href="#">Secteurs</a>
+<a class="text-on-surface-variant dark:text-outline-variant hover:text-primary transition-colors font-label-caps text-label-caps hover:bg-surface-container-low dark:hover:bg-surface-container-highest px-3 py-2 rounded-DEFAULT" href="#">Projets</a>
+<a class="text-on-surface-variant dark:text-outline-variant hover:text-primary transition-colors font-label-caps text-label-caps hover:bg-surface-container-low dark:hover:bg-surface-container-highest px-3 py-2 rounded-DEFAULT" href="#">À Propos</a>
+</nav>
+<div class="hidden md:block">
+<button class="bg-primary text-on-primary px-6 py-3 rounded-DEFAULT font-label-caps text-label-caps hover:bg-primary-container transition-colors">
+                    Estimer mon projet
+                </button>
+</div>
+<button class="md:hidden text-on-surface p-2">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</div>
+</header>
+<!-- Hero Section -->
+<section class="relative w-full min-h-[60vh] flex items-center pt-stack-lg pb-stack-lg border-b border-outline-variant bg-surface-bright overflow-hidden">
+<!-- Abstract Topo Background -->
+<div class="absolute inset-0 opacity-10 pointer-events-none" data-alt="A subtle, high-tech topographic map mesh overlay in a light mode aesthetic, using precise thin lines in a technical teal color on a pale background, evoking professional geomatics and civil engineering data processing." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuD_078A7vR5kSkRMysp14zCobzbmUGUyUgFBgBsbIyY_vESxF798Vmc4Mn_I5shlsg50rwREWmqbwLy2YTEWNUINqLr8Q8iEMuOKTHPr6XPdy2iSUCoy3VC23x49xVrdfpmV9TGVYIM3NMCaYTPDt6LK4Gdavwmko2w_47H7bsoauruWGNIoEv_yP_32nI19BtAhAr5Y2S8heJJijerDIAkgkPx8lSfMIt54Cm8oSFCRCp8JI1VrHfS6rnIDGKOMm48q1BHxBBGR2A')"></div>
+<div class="absolute inset-0 bg-gradient-to-r from-surface-bright via-surface-bright/80 to-transparent z-0"></div>
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop w-full relative z-10 grid grid-cols-1 md:grid-cols-12 gap-gutter items-center">
+<div class="md:col-span-7 space-y-stack-md">
+<div class="inline-flex items-center space-x-2 bg-secondary-container/20 text-on-secondary-container px-3 py-1 rounded-sm border border-secondary/20">
+<span class="material-symbols-outlined text-[16px]">satellite_alt</span>
+<span class="font-label-caps text-label-caps">Pôle Technologique</span>
+</div>
+<h1 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-primary tracking-tight">
+                    Expertise en <br/><span class="text-secondary">Géomatique</span>
+</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">
+                    Acquisition, traitement et modélisation de données géospatiales haute précision. Nous déployons des technologies de pointe (Drones, LiDAR, SIG) pour cartographier et analyser vos territoires avec une exactitude millimétrique.
+                </p>
+<div class="flex flex-wrap gap-4 pt-stack-sm">
+<button class="bg-primary text-on-primary px-6 py-3 rounded-DEFAULT font-label-caps text-label-caps hover:bg-primary-container transition-colors shadow-sm">
+                        Voir nos équipements
+                    </button>
+<button class="bg-transparent text-secondary border border-secondary px-6 py-3 rounded-DEFAULT font-label-caps text-label-caps hover:bg-secondary/5 transition-colors">
+                        Cas d'études
+                    </button>
+</div>
+</div>
+<div class="md:col-span-5 relative hidden md:block">
+<div class="relative w-full aspect-square rounded-xl overflow-hidden border border-outline-variant shadow-sm bg-white">
+<img class="w-full h-full object-cover mix-blend-multiply opacity-90" data-alt="" src="https://lh3.googleusercontent.com/aida/AP1WRLuRcXthfB7ChEViuPRCdMICIGXajhkAw018zoyDrDa3NSM1c9qL1XYG_5cvj3Ri_yNSZmVe3jMpDNnIWqMwZIdVSVTxa_2TNBWc964H4Eo_xk3a-Db1cjB5OoI62XXUGd4X3TrNxOLiCYKDUYPTANj6QBdtONOS06_F9LXvISCnDCbnwBwlSIDlColhRNUiabNv78oc5FE_V9l14O9Zj48dKwgVLR784CvbzAMqRhHmeQiwlVejxuIIigE"/>
+<!-- Tech UI Overlays -->
+<div class="absolute top-4 left-4 bg-white/90 backdrop-blur-sm border border-outline-variant px-3 py-2 rounded-sm font-mono-data text-mono-data text-on-surface flex items-center space-x-2">
+<span class="w-2 h-2 rounded-full bg-secondary animate-pulse"></span>
+<span>DATA: ACQUIRING</span>
+</div>
+<div class="absolute bottom-4 right-4 bg-white/90 backdrop-blur-sm border border-outline-variant px-3 py-2 rounded-sm font-mono-data text-mono-data text-on-surface text-right">
+<div>LAT: 4° 3' 12" N</div>
+<div>LON: 9° 42' 5" E</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Services Grid (Bento Style) -->
+<section class="py-stack-lg md:py-[96px] bg-background">
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+<div class="mb-stack-lg border-l-4 border-secondary pl-4">
+<h2 class="font-headline-md text-headline-md text-primary mb-stack-xs">Domaines d'Intervention</h2>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-3xl">Nos solutions couvrent l'intégralité du cycle de vie de la donnée spatiale, de la captation sur le terrain jusqu'à l'analyse décisionnelle.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter">
+<!-- Service 1: Drone & Photo (Large Card) -->
+<div class="md:col-span-8 bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden hover:border-secondary transition-colors group relative">
+<div class="absolute top-0 left-0 w-full h-1 bg-secondary scale-x-0 group-hover:scale-x-100 transition-transform origin-left"></div>
+<div class="grid md:grid-cols-2 h-full">
+<div class="p-stack-md flex flex-col justify-between">
+<div>
+<span class="material-symbols-outlined text-secondary text-[32px] mb-stack-sm block">flight_takeoff</span>
+<h3 class="font-headline-sm text-headline-sm text-primary mb-stack-xs">Levé au Drone &amp; Photogrammétrie</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-stack-md">
+                                    Génération de nuages de points haute densité, MNT/MNS et orthophotographies par captation aérienne. Idéal pour les grands projets d'infrastructure et le suivi de chantiers.
+                                </p>
+</div>
+<ul class="space-y-2 font-mono-data text-mono-data text-on-surface-variant">
+<li class="flex items-center"><span class="material-symbols-outlined text-[16px] text-secondary mr-2">check_small</span> Précision centimétrique (RTK/PPK)</li>
+<li class="flex items-center"><span class="material-symbols-outlined text-[16px] text-secondary mr-2">check_small</span> Modélisation 3D (BIM compatible)</li>
+<li class="flex items-center"><span class="material-symbols-outlined text-[16px] text-secondary mr-2">check_small</span> Calcul de cubatures</li>
+</ul>
+</div>
+<div class="h-64 md:h-full bg-surface-container-low relative border-l border-outline-variant">
+<img class="absolute inset-0 w-full h-full object-cover" data-alt="" src="https://lh3.googleusercontent.com/aida/AP1WRLv9kRKoibPzbu6B1DRDi-wUYk5aOhMkb3G-tCryGlNOVuLqX5ds9m2y-KL4iaxw1ZWsZ6TbJmeUdg_UXl3VPo6Poj0SqXpbLTWD1FSQMtGCmeuNJcV0kuWwmrCVf3A4FFXsC4aZ8CHkUtjSz3EEj72xUptUS9R6-ThKhNc_3aqwirnLu-QFC7RwFZ6JW8weIxe37H1rc9HL52utrslgEhNdckp53Zca4KQDt5mONfr0CiCMWmYbse1FAQ"/>
+</div>
+</div>
+</div>
+<!-- Service 2: SIG (Tall Card) -->
+<div class="md:col-span-4 bg-surface-container-lowest border border-outline-variant rounded-xl p-stack-md hover:border-secondary transition-colors group relative flex flex-col">
+<div class="absolute top-0 left-0 w-full h-1 bg-secondary scale-x-0 group-hover:scale-x-100 transition-transform origin-left"></div>
+<span class="material-symbols-outlined text-secondary text-[32px] mb-stack-sm block">layers</span>
+<h3 class="font-headline-sm text-headline-sm text-primary mb-stack-xs">Systèmes d'Information Géographique (SIG)</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant flex-grow mb-stack-md">
+                        Structuration, gestion et analyse spatiale de vos données pour l'aide à la décision territoriale et la gestion de patrimoine.
+                    </p>
+<div class="bg-surface-container-low p-stack-sm rounded-lg border border-outline-variant tech-grid h-32 relative overflow-hidden">
+<!-- Abstract UI representation -->
+<div class="absolute top-2 left-2 right-2 h-4 bg-surface rounded-sm border border-outline-variant"></div>
+<div class="absolute top-8 left-2 w-1/3 h-16 bg-surface rounded-sm border border-outline-variant"></div>
+<div class="absolute top-8 right-2 w-7/12 h-16 bg-surface rounded-sm border border-outline-variant flex items-center justify-center">
+<span class="material-symbols-outlined text-outline-variant">map</span>
+</div>
+</div>
+</div>
+<!-- Service 3: Bathymetry (Wide Card) -->
+<div class="md:col-span-12 bg-surface-container-lowest border border-outline-variant rounded-xl p-stack-md hover:border-secondary transition-colors group relative flex flex-col md:flex-row items-center gap-stack-md">
+<div class="absolute top-0 left-0 w-full h-1 bg-secondary scale-x-0 group-hover:scale-x-100 transition-transform origin-left"></div>
+<div class="md:w-1/3">
+<span class="material-symbols-outlined text-secondary text-[32px] mb-stack-sm block">water</span>
+<h3 class="font-headline-sm text-headline-sm text-primary mb-stack-xs">Bathymétrie &amp; Hydrologie</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                            Cartographie des fonds marins et fluviaux par échosondeur pour les projets portuaires, le dragage et l'étude des risques inondation.
+                        </p>
+</div>
+<div class="md:w-2/3 w-full h-48 bg-surface-container-low rounded-lg border border-outline-variant relative overflow-hidden flex items-center justify-center">
+<div class="absolute inset-0" data-alt="A technical cross-section rendering of an underwater riverbed or coastal shelf, showing depth contour lines in teal and navy blue against a clean white background. Represents professional bathymetric surveying data." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAXhgOcBwllOs6-tnGqymHkXYMGIgAyu67fcdtlCbOHyVcVZ-h821HZHc26cR1pMA4q_o08AkAdnY56YYTT4yaToVOu_dzX9nD-w9VNSgcEfu7GV-zt0QrRuG2qmzvaHEtkuLMVSi8At7gFPDvtetaO9iC8Ydu1QzzKdCn88NvS-mOV3rpqJxpcKrcRUgn0xM8A14W5u-q6MtE0xXvKvfnUev4gqx8mfNYOkTA-dM6tbnfv7vqMQS43AZb-jjU6pPTmi78wiBcbiBc')"></div>
+<div class="relative z-10 bg-white/90 backdrop-blur-sm px-4 py-2 border border-outline-variant rounded-full text-mono-data font-mono-data text-secondary flex items-center shadow-sm">
+<span class="material-symbols-outlined text-[16px] mr-2">sensors</span> DEPTH: -24.5m
+                         </div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Tech Comparison Section -->
+<section class="py-stack-lg border-y border-outline-variant bg-surface-bright overflow-hidden">
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+<div class="text-center mb-stack-lg">
+<h2 class="font-headline-md text-headline-md text-primary mb-stack-xs">Précision Instrumentale</h2>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-2xl mx-auto">De l'observation satellitaire à la modélisation 3D granulaire, nous adaptons la résolution à vos exigences techniques.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-0 border border-outline-variant rounded-xl overflow-hidden bg-white shadow-sm">
+<!-- Satelite View -->
+<div class="relative h-[400px] border-b md:border-b-0 md:border-r border-outline-variant">
+<img class="absolute inset-0 w-full h-full object-cover" data-alt="" src="https://lh3.googleusercontent.com/aida/AP1WRLsuK7We63ieKImmBDlSjJ7lUzJKsrKBGPc3_1DvgZoJ5uyshbPjqWV8jCCGyjnlnu_Y--xETvIluH9dUUOIOpaBWIywmxNqZxPYn4FnsaMVs7YNifXspifnFsVLQv0lICjzdwI79BINVat8vF455XEKMki_uwlNSR9eVU4kz8_gdDpp1Pri1DUD4cWB7MRwBfxxaSz3BHm8VU1i8L7R9bE-bauZNkBb49OJMk7B9uKlt-g-tksX2p-RCQc"/>
+<div class="absolute top-4 left-4 bg-surface/90 backdrop-blur-sm border border-outline-variant px-3 py-1.5 rounded-sm font-label-caps text-label-caps text-on-surface shadow-sm">
+                        Vue Satellitaire 2D
+                    </div>
+<div class="absolute bottom-4 left-4 bg-surface/90 backdrop-blur-sm border border-outline-variant px-3 py-1.5 rounded-sm font-mono-data text-mono-data text-on-surface-variant text-[12px] shadow-sm">
+                        Res: 0.5m/px
+                    </div>
+</div>
+<!-- 3D Model View -->
+<div class="relative h-[400px]">
+<img class="absolute inset-0 w-full h-full object-cover" data-alt="" src="https://lh3.googleusercontent.com/aida/AP1WRLv9kRKoibPzbu6B1DRDi-wUYk5aOhMkb3G-tCryGlNOVuLqX5ds9m2y-KL4iaxw1ZWsZ6TbJmeUdg_UXl3VPo6Poj0SqXpbLTWD1FSQMtGCmeuNJcV0kuWwmrCVf3A4FFXsC4aZ8CHkUtjSz3EEj72xUptUS9R6-ThKhNc_3aqwirnLu-QFC7RwFZ6JW8weIxe37H1rc9HL52utrslgEhNdckp53Zca4KQDt5mONfr0CiCMWmYbse1FAQ"/>
+<div class="absolute top-4 right-4 bg-surface/90 backdrop-blur-sm border-l-2 border-secondary border-t border-r border-b border-outline-variant px-3 py-1.5 rounded-sm font-label-caps text-label-caps text-primary shadow-sm">
+                        Modèle 3D / Nuage de Points
+                    </div>
+<div class="absolute bottom-4 right-4 bg-surface/90 backdrop-blur-sm border border-outline-variant px-3 py-1.5 rounded-sm font-mono-data text-mono-data text-on-surface-variant text-[12px] shadow-sm">
+                        Res: 1.5cm/px
+                    </div>
+</div>
+</div>
+</div>
+</section>
+<!-- Testimonials / Tech Clients -->
+<section class="py-stack-lg bg-surface">
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+<h2 class="font-headline-sm text-headline-sm text-primary mb-stack-md">Ils valident nos données</h2>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<!-- Testimonial 1 -->
+<div class="bg-surface-container-lowest border border-outline-variant p-stack-md rounded-lg flex flex-col">
+<div class="flex items-center mb-stack-sm">
+<div class="w-10 h-10 bg-surface-container-high rounded-full flex items-center justify-center mr-3">
+<span class="material-symbols-outlined text-on-surface-variant">engineering</span>
+</div>
+<div>
+<div class="font-label-caps text-label-caps text-primary">Jean M.</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">Directeur Technique BTP</div>
+</div>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant italic flex-grow">
+                        "Les relevés topographiques par drone nous ont fait gagner des semaines sur la phase d'avant-projet. La précision du MNT s'intègre parfaitement dans nos flux BIM."
+                    </p>
+</div>
+<!-- Testimonial 2 -->
+<div class="bg-surface-container-lowest border border-outline-variant p-stack-md rounded-lg flex flex-col">
+<div class="flex items-center mb-stack-sm">
+<div class="w-10 h-10 bg-surface-container-high rounded-full flex items-center justify-center mr-3">
+<span class="material-symbols-outlined text-on-surface-variant">architecture</span>
+</div>
+<div>
+<div class="font-label-caps text-label-caps text-primary">Cabinet URBA</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">Urbanistes Conseil</div>
+</div>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant italic flex-grow">
+                        "L'analyse spatiale SIG fournie par Global Service a été déterminante pour l'étude d'impact environnemental du nouveau tracé routier."
+                    </p>
+</div>
+<!-- Metrics Card instead of 3rd testimonial for variety -->
+<div class="bg-primary text-on-primary p-stack-md rounded-lg flex flex-col justify-center items-center text-center relative overflow-hidden">
+<div class="absolute inset-0 tech-grid opacity-10"></div>
+<div class="relative z-10">
+<div class="font-display-lg text-display-lg text-secondary mb-2">+50k</div>
+<div class="font-label-caps text-label-caps text-inverse-primary">Hectares cartographiés</div>
+<div class="mt-stack-sm font-mono-data text-mono-data text-on-primary-container text-[12px]">Dep. 2018</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Final CTA -->
+<section class="py-stack-lg md:py-[120px] bg-background border-t border-outline-variant text-center relative">
+<div class="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-2xl h-[1px] bg-gradient-to-r from-transparent via-secondary to-transparent"></div>
+<div class="max-w-3xl mx-auto px-margin-mobile">
+<h2 class="font-headline-md text-headline-md text-primary mb-stack-sm">Prêt à digitaliser votre territoire ?</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mb-stack-lg">
+                Contactez nos ingénieurs géomaticiens pour définir la méthodologie d'acquisition adaptée aux contraintes de votre projet.
+            </p>
+<div class="flex flex-col sm:flex-row justify-center gap-4">
+<button class="bg-primary text-on-primary px-8 py-4 rounded-DEFAULT font-label-caps text-label-caps hover:bg-primary-container transition-colors shadow-sm flex items-center justify-center">
+                    Estimer mon projet <span class="material-symbols-outlined ml-2 text-[18px]">arrow_forward</span>
+</button>
+<button class="bg-surface-container-lowest text-on-surface border border-outline-variant px-8 py-4 rounded-DEFAULT font-label-caps text-label-caps hover:bg-surface-container-low transition-colors flex items-center justify-center">
+<span class="material-symbols-outlined mr-2 text-[18px]">download</span> Plaquette Technique
+                </button>
+</div>
+</div>
+</section>
+<!-- Footer -->
+<footer class="bg-surface-container-highest dark:bg-tertiary-container w-full px-margin-mobile md:px-margin-desktop py-stack-lg max-w-container-max mx-auto grid grid-cols-1 md:grid-cols-3 gap-gutter border-t border-outline-variant dark:border-outline flat no shadows z-40 relative">
+<div>
+<div class="font-headline-sm text-headline-sm font-bold text-primary dark:text-primary-fixed mb-stack-sm">
+                Global Service Corporation
+            </div>
+<p class="font-body-sm text-body-sm text-on-surface dark:text-on-tertiary-container">
+                © Global Service Corporation. NUI: [Numéro d'Identifiant Unique]
+            </p>
+</div>
+<div class="flex flex-col space-y-2">
+<h4 class="font-label-caps text-label-caps text-on-surface-variant dark:text-outline-variant mb-2">Contact</h4>
+<a class="font-body-sm text-body-sm text-on-surface dark:text-on-tertiary-container hover:text-primary dark:hover:text-primary-fixed transition-colors flex items-center" href="#">
+<span class="material-symbols-outlined text-[16px] mr-2 text-secondary">location_on</span> PK12 - Douala
+            </a>
+<a class="font-body-sm text-body-sm text-on-surface dark:text-on-tertiary-container hover:text-primary dark:hover:text-primary-fixed transition-colors flex items-center" href="#">
+<span class="material-symbols-outlined text-[16px] mr-2 text-secondary">call</span> +237 698827952
+            </a>
+<a class="font-body-sm text-body-sm text-on-surface dark:text-on-tertiary-container hover:text-primary dark:hover:text-primary-fixed transition-colors flex items-center" href="#">
+<span class="material-symbols-outlined text-[16px] mr-2 text-secondary">call</span> +237 670730035
+            </a>
+</div>
+<div class="flex flex-col space-y-2">
+<h4 class="font-label-caps text-label-caps text-on-surface-variant dark:text-outline-variant mb-2">Légal</h4>
+<a class="font-body-sm text-body-sm text-on-surface dark:text-on-tertiary-container hover:text-primary dark:hover:text-primary-fixed transition-colors" href="#">Mentions Légales</a>
+<a class="font-body-sm text-body-sm text-on-surface dark:text-on-tertiary-container hover:text-primary dark:hover:text-primary-fixed transition-colors" href="#">Politique de Confidentialité</a>
+</div>
+</footer>
+</body></html>

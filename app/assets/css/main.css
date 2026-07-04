@@ -1,0 +1,25 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer components {
+    .topo-bg {
+        background-image: repeating-linear-gradient(0deg, transparent, transparent 49px, rgba(116, 119, 127, 0.1) 50px),
+                          repeating-linear-gradient(90deg, transparent, transparent 49px, rgba(116, 119, 127, 0.1) 50px);
+    }
+    .bento-card {
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .bento-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 10px 25px -5px rgba(0, 31, 63, 0.1), 0 8px 10px -6px rgba(0, 31, 63, 0.1);
+    }
+}
+
+html {
+    @apply antialiased overflow-x-hidden selection:bg-secondary-container selection:text-on-secondary-container;
+}
+
+body {
+    @apply bg-surface text-on-surface font-body-md;
+}
