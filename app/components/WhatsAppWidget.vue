@@ -12,14 +12,14 @@ onMounted(() => {
 })
 
 const quickMessages = [
-  { text: '📐 Renseignement Topographie & Bornage', query: 'Bonjour GSC, je souhaite des informations sur un bornage ou un titre foncier.' },
-  { text: '🏡 Visite ou Achat de Terrain', query: 'Bonjour GSC, je suis intéressé par l\'achat d\'un terrain sécurisé.' },
-  { text: '🏗️ Projet Génie Civil / VRD / Plans', query: 'Bonjour GSC, j\'ai un projet de construction ou d\'infrastructure à chiffrer.' },
-  { text: '🛸 Survol Drone & Cartographie SIG', query: 'Bonjour GSC, je souhaite un devis pour un levé par drone ou modélisation 3D.' }
+  { text: '📐 Renseignement Topographie & Bornage', query: 'Bonjour Geomatic Surveys, je souhaite des informations sur un bornage ou un titre foncier.' },
+  { text: '🏡 Visite ou Achat de Terrain', query: 'Bonjour Geomatic Surveys, je suis intéressé par l\'achat d\'un terrain sécurisé.' },
+  { text: '🏗️ Projet Génie Civil / VRD / Plans', query: 'Bonjour Geomatic Surveys, j\'ai un projet de construction ou d\'infrastructure à chiffrer.' },
+  { text: '🛸 Survol Drone & Cartographie SIG', query: 'Bonjour Geomatic Surveys, je souhaite un devis pour un levé par drone ou modélisation 3D.' }
 ]
 
 const startChat = (customText = '') => {
-  const message = customText || 'Bonjour Global Service Corporation, je vous contacte depuis votre site web pour un projet.'
+  const message = customText || 'Bonjour Geomatic Surveys, je vous contacte depuis votre site web pour un projet.'
   const url = `https://wa.me/237698827952?text=${encodeURIComponent(message)}`
   window.open(url, '_blank')
   isOpen.value = false
@@ -27,13 +27,13 @@ const startChat = (customText = '') => {
 </script>
 
 <template>
-  <div class="fixed bottom-5 right-5 z-50 flex flex-col items-end pointer-events-auto select-none font-body-md">
+  <div class="fixed bottom-16 lg:bottom-6 right-3 sm:right-5 z-40 flex flex-col items-end pointer-events-auto select-none font-body-md">
     
     <!-- Mini Popup Dialogue WhatsApp -->
     <Transition name="popup-scale">
       <div 
         v-if="isOpen" 
-        class="mb-3 w-[320px] sm:w-[350px] bg-surface-container-lowest border border-outline-variant/40 rounded-2xl shadow-2xl overflow-hidden text-on-surface"
+        class="mb-3 w-[calc(100vw-24px)] sm:w-[350px] bg-surface-container-lowest border border-outline-variant/40 rounded-2xl shadow-2xl overflow-hidden text-on-surface"
       >
         <!-- En-tête du Chat -->
         <div class="bg-[#121c2a] p-4 text-white flex items-center justify-between relative">
@@ -67,9 +67,9 @@ const startChat = (customText = '') => {
           
           <!-- Message d'accueil -->
           <div class="bg-surface-container-lowest p-3.5 rounded-2xl rounded-tl-sm border border-outline-variant/20 shadow-sm text-xs leading-relaxed text-on-surface">
-            <p class="font-semibold text-primary mb-1">Bienvenue chez GSC ! 👋</p>
+            <p class="font-semibold text-primary mb-1">Bienvenue chez Geomatic Surveys ! 👋</p>
             <p class="text-on-surface-variant">
-              Comment pouvons-nous vous accompagner aujourd'hui ? Choisissez un sujet ci-dessous pour discuter directement avec notre équipe technique à Douala.
+              Comment pouvons-nous vous accompagner aujourd'hui ? Choisissez un sujet ci-dessous pour échanger avec notre équipe technique basée à Bonamoussadi, Douala.
             </p>
             <span class="text-[10px] text-outline font-mono-data mt-2 block text-right">Réponse habituelle : &lt; 5 min</span>
           </div>
@@ -138,7 +138,7 @@ const startChat = (customText = '') => {
         @click="isOpen = !isOpen"
         :class="isOpen ? 'bg-[#121c2a] text-white rotate-90' : 'bg-[#25D366] text-white hover:scale-105 shadow-xl'"
         class="w-13 h-13 sm:w-14 sm:h-14 rounded-full flex items-center justify-center transition-all duration-300 relative cursor-pointer group"
-        aria-label="Discussion WhatsApp avec Global Service Corp"
+        aria-label="Discussion WhatsApp avec Geomatic Surveys"
         :title="isOpen ? 'Fermer le dialogue' : 'Discuter avec un géomètre sur WhatsApp'"
       >
         <!-- Badge point vert en ligne -->

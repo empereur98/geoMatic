@@ -2,14 +2,14 @@
 import { ref } from 'vue'
 
 useHead({
-  title: 'Contact & Devis : Bureau d\'Études à Douala (PK12)'
+  title: 'Contact & Devis : Bureau d\'Études à Douala (Bonamoussadi)'
 })
 
 useSeoMeta({
-  title: 'Contact & Devis : Bureau d\'Études à Douala (PK12)',
-  description: 'Prenez contact avec nos géomètres-experts et ingénieurs à Douala (PK12). Conseils personnalisés, devis gratuit sous 24h et assistance directe par WhatsApp.',
+  title: 'Contact & Devis : Bureau d\'Études à Douala (Bonamoussadi)',
+  description: 'Prenez contact avec nos géomètres-experts et ingénieurs à Douala (Bonamoussadi). Conseils personnalisés, devis gratuit sous 24h et assistance directe par WhatsApp.',
   ogTitle: 'Contact & Coordonnées | Geomatic Surveys Douala Cameroun',
-  ogDescription: 'Téléphone : +237 698 827 952 / +237 670 730 035. Siège à Douala PK12.'
+  ogDescription: 'Téléphone : +237 698 827 952 / +237 670 730 035. Siège à Douala Bonamoussadi.'
 })
 
 const contact = ref({
@@ -55,7 +55,7 @@ const submitContact = async () => {
           <span>À VOTRE ÉCOUTE AU CAMEROUN & EN ZONE CEMAC</span>
         </div>
         <h1 class="font-display-lg-mobile md:font-display-lg text-primary mb-3 font-bold">
-          Contactez notre Bureau d'Études Topographiques à Douala (PK12)
+          Contactez notre Bureau d'Études Topographiques à Douala (Bonamoussadi)
         </h1>
 
         <p class="font-body-lg text-on-surface-variant max-w-2xl text-sm md:text-base leading-relaxed">
@@ -166,7 +166,7 @@ const submitContact = async () => {
                   <img src="/logo-emblem.png" alt="Geomatic Surveys Logo" class="h-9 w-auto object-contain shrink-0" />
                   <div>
                     <h2 class="font-headline-sm text-base md:text-lg font-black text-primary leading-none">GEOMATIC SURVEYS</h2>
-                    <span class="font-label-caps text-[10px] text-secondary font-bold uppercase tracking-wider">Siège & Bureau d'Études PK12</span>
+                    <span class="font-label-caps text-[10px] text-secondary font-bold uppercase tracking-wider">Siège & Bureau d'Études Bonamoussadi</span>
                   </div>
                 </div>
               </div>
@@ -176,7 +176,7 @@ const submitContact = async () => {
                   <span class="material-symbols-outlined text-secondary text-xl mt-0.5">location_on</span>
                   <div>
                     <h4 class="font-label-caps text-xs text-on-surface-variant font-bold uppercase">SIÈGE & BUREAU D'ÉTUDES</h4>
-                    <p class="font-body-sm text-sm text-on-surface font-medium">PK12 - Douala, Cameroun</p>
+                    <p class="font-body-sm text-sm text-on-surface font-medium">Bonamoussadi - Douala, Cameroun</p>
                     <p class="text-xs text-on-surface-variant">Interventions dans tout le Cameroun et la sous-région CEMAC</p>
                   </div>
                 </li>
@@ -200,7 +200,7 @@ const submitContact = async () => {
                   <span class="material-symbols-outlined text-secondary text-xl mt-0.5">mail</span>
                   <div>
                     <h4 class="font-label-caps text-xs text-on-surface-variant font-bold uppercase">EMAIL PROFESSIONNEL</h4>
-                    <a href="mailto:contact@globalservicecorp.com" class="text-sm text-primary font-medium hover:text-secondary hover:underline">contact@globalservicecorp.com</a>
+                    <a href="mailto:contact@geomaticsurveys.com" class="text-sm text-primary font-medium hover:text-secondary hover:underline">contact@geomaticsurveys.com</a>
                   </div>
                 </li>
                 <li class="flex gap-3">

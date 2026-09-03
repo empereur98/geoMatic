@@ -27,14 +27,14 @@ export default defineNuxtConfig({
           name: 'keywords', 
           content: 'géomètre expert douala, bornage terrain cameroun, titre foncier cameroun, topographe douala yaoundé, drone lidar cameroun, calcul cubatures carrières, scan 3d bâtiment bim, génie civil vrd cameroun, délimitation parcelle, permis de construire douala, cabinet géomatique afrique centrale' 
         },
-        { name: 'author', content: 'Geomatic Surveys - Global Service Corp' },
+        { name: 'author', content: 'Geomatic Surveys' },
         { name: 'robots', content: 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1' },
         
         // SEO Local Cameroun
         { name: 'geo.region', content: 'CM-LT' },
         { name: 'geo.placename', content: 'Douala' },
-        { name: 'geo.position', content: '4.0511;9.7679' },
-        { name: 'ICBM', content: '4.0511, 9.7679' },
+        { name: 'geo.position', content: '4.0811;9.7379' },
+        { name: 'ICBM', content: '4.0811, 9.7379' },
 
         // Open Graph
         { property: 'og:type', content: 'website' },
@@ -63,16 +63,16 @@ export default defineNuxtConfig({
           children: JSON.stringify({
             '@context': 'https://schema.org',
             '@type': 'ProfessionalService',
-            'name': 'Geomatic Surveys - Global Service Corp',
+            'name': 'Geomatic Surveys',
             'image': 'https://geomaticsurveys.com/images/hero.png',
             'logo': 'https://geomaticsurveys.com/logo.png',
             'url': 'https://geomaticsurveys.com',
             'telephone': '+237698827952',
-            'email': 'contact@globalservicecorp.com',
+            'email': 'contact@geomaticsurveys.com',
             'taxID': 'M052014589214X',
             'address': {
               '@type': 'PostalAddress',
-              'streetAddress': 'PK12',
+              'streetAddress': 'Bonamoussadi',
               'addressLocality': 'Douala',
               'addressRegion': 'Littoral',
               'addressCountry': 'CM'

@@ -6,9 +6,9 @@ useHead({
 })
 
 useSeoMeta({
-  title: 'Génie Civil, BTP & Plans de Permis au Cameroun : Études ONIGC & VRD | Global Service Corp',
-  description: 'Bureau d\'études agréé en Génie Civil à Douala (PK12). Conception de plans, calculs de structures ONIGC, suivi de chantier, routes, ponts et permis de construire.',
-  ogTitle: 'Génie Civil & VRD au Cameroun : Plans, Permis & Suivi de Chantier | Global Service Corp',
+  title: 'Génie Civil, BTP & Plans de Permis au Cameroun : Études ONIGC & VRD | Geomatic Surveys',
+  description: 'Bureau d\'études agréé en Génie Civil à Douala (Bonamoussadi). Conception de plans, calculs de structures ONIGC, suivi de chantier, routes, ponts et permis de construire.',
+  ogTitle: 'Génie Civil & VRD au Cameroun : Plans, Permis & Suivi de Chantier | Geomatic Surveys',
   ogDescription: 'De l\'idée aux fondations : plans d\'architecte, calculs de structures certifiés ONIGC, suivi de chantier et VRD au Cameroun.',
   ogImage: 'https://geomaticsurveys.com/images/engineer_blueprints_cameroun.jpg'
 })

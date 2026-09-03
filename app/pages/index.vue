@@ -2,13 +2,13 @@
 import { ref } from 'vue'
 
 useHead({
-  title: 'Global Service Corp | Bureau d\'Études, Topographie & Génie Civil à Douala'
+  title: 'Geomatic Surveys | Bureau d\'Études, Topographie & Génie Civil à Douala'
 })
 
 useSeoMeta({
-  title: 'Global Service Corp | Bureau d\'Études, Topographie & Génie Civil à Douala',
-  description: 'Bureau d\'études et d\'ingénierie agréé à Douala (PK12). Topographie, bornage, vente/achat de terrains, géomatique par drone, études et contrôle de travaux en génie civil.',
-  ogTitle: 'Global Service Corporation | Bureau d\'Études et d\'Ingénierie au Cameroun',
+  title: 'Geomatic Surveys | Bureau d\'Études, Topographie & Génie Civil à Douala',
+  description: 'Bureau d\'études et d\'ingénierie agréé à Douala (Bonamoussadi). Topographie, bornage, vente/achat de terrains, géomatique par drone, études et contrôle de travaux en génie civil.',
+  ogTitle: 'Geomatic Surveys | Bureau d\'Études et d\'Ingénierie au Cameroun',
   ogDescription: 'Topographie, Géomatique, Génie Civil et Sécurisation Foncière. Adoptez l\'expertise !',
   ogImage: 'https://geomaticsurveys.com/images/hero_excavator.jpg'
 })
@@ -75,7 +75,7 @@ const isContactModalOpen = ref(false)
           <div class="flex items-center gap-6 mt-4 pt-3 border-t border-outline-variant/20 font-mono-data text-xs text-inverse-on-surface opacity-80">
             <div class="flex flex-col">
               <span class="text-[#F59E0B] font-bold">LOCALISATION:</span>
-              <span>PK12 - Douala, Cameroun</span>
+              <span>Bonamoussadi - Douala, Cameroun</span>
             </div>
             <div class="w-px h-7 bg-outline-variant/30"></div>
             <div class="flex flex-col">
@@ -99,7 +99,7 @@ const isContactModalOpen = ref(false)
               <div>
                 <div class="font-label-caps text-[11px] text-on-surface-variant uppercase font-bold">EXPERTISE CERTIFIÉE</div>
                 <div class="font-headline-sm text-sm text-on-surface font-bold">BUREAU D'ÉTUDES AGRÉÉ</div>
-                <div class="text-[11px] text-secondary font-mono-data font-semibold">PK12 - Douala</div>
+                <div class="text-[11px] text-secondary font-mono-data font-semibold">Bonamoussadi - Douala</div>
               </div>
             </div>
           </div>
@@ -124,7 +124,7 @@ const isContactModalOpen = ref(false)
             <div class="w-10 h-10 rounded-full bg-secondary/20 flex items-center justify-center shrink-0">
               <span class="material-symbols-outlined text-secondary-fixed text-xl">location_on</span>
             </div>
-            <span class="font-body-md text-sm md:text-base text-on-primary font-medium">Localisé à PK12 - Douala</span>
+            <span class="font-body-md text-sm md:text-base text-on-primary font-medium">Localisé à Bonamoussadi - Douala</span>
           </div>
 
           <div class="flex items-center justify-center md:justify-start gap-3 border-t md:border-t-0 md:border-l border-outline-variant/30 pt-3 md:pt-0 md:pl-6">
@@ -376,7 +376,7 @@ const isContactModalOpen = ref(false)
       <div class="max-w-container-max mx-auto px-4 md:px-margin-desktop relative z-10 flex flex-col lg:flex-row items-center justify-between gap-8">
         
         <div class="flex flex-col gap-2 max-w-2xl text-center lg:text-left">
-          <div class="text-secondary-fixed font-mono-data text-xs uppercase font-bold tracking-wider">GLOBAL SERVICE CORPORATION • PK12 DOUALA</div>
+          <div class="text-secondary-fixed font-mono-data text-xs uppercase font-bold tracking-wider">GEOMATIC SURVEYS • BONAMOUSSADI DOUALA</div>
           <h2 class="text-2xl sm:text-3xl lg:text-[32px] lg:leading-[40px] text-on-primary font-bold">
             Un projet à étudier ? Adoptez l'expertise !
           </h2>
@@ -388,7 +388,7 @@ const isContactModalOpen = ref(false)
         <div class="flex flex-col sm:flex-row gap-3 w-full lg:w-auto shrink-0 justify-center">
           <a 
             class="bg-[#25D366] text-white font-label-caps text-xs font-bold px-8 py-4 rounded shadow-lg hover:bg-[#25D366]/90 transition-all flex items-center justify-center gap-2 hover:-translate-y-0.5 whitespace-nowrap" 
-            href="https://wa.me/237698827952?text=Bonjour%20Global%20Service%20Corp%2C%20je%20souhaite%20planifier%20une%20descente%20sur%20le%20terrain%20pour%20mon%20projet." 
+            href="https://wa.me/237698827952?text=Bonjour%20Geomatic%20Surveys%2C%20je%20souhaite%20planifier%20une%20descente%20sur%20le%20terrain%20pour%20mon%20projet." 
             target="_blank"
           >
             <span class="material-symbols-outlined text-xl">chat</span>
@@ -421,7 +421,7 @@ const isContactModalOpen = ref(false)
             </div>
             <div>
               <h3 class="font-headline-sm text-lg font-bold text-primary">Parler à un Ingénieur</h3>
-              <p class="text-xs text-on-surface-variant">Global Service Corp • PK12 Douala</p>
+              <p class="text-xs text-on-surface-variant">Geomatic Surveys • Bonamoussadi Douala</p>
             </div>
           </div>
 
@@ -456,7 +456,7 @@ const isContactModalOpen = ref(false)
           </div>
 
           <p class="text-[11px] text-center text-on-surface-variant">
-            Bureau ouvert du Lundi au Vendredi de 08h à 18h • PK12 Douala
+            Bureau ouvert du Lundi au Vendredi de 08h à 18h • Bonamoussadi Douala
           </p>
         </div>
       </div>

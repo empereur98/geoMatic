@@ -5,7 +5,7 @@ useHead({
 
 useSeoMeta({
   title: 'Cabinet Agréé à Douala : Notre Histoire & Expertise Topographique',
-  description: 'Cabinet de géomètres-experts et ingénieurs fondé au Cameroun (Douala PK12). Plus de 15 ans d\'expérience terrain au service de la précision et de la conformité foncière.',
+  description: 'Cabinet de géomètres-experts et ingénieurs fondé au Cameroun (Douala Bonamoussadi). Plus de 15 ans d\'expérience terrain au service de la précision et de la conformité foncière.',
   ogTitle: 'À Propos de notre Cabinet | Geomatic Surveys Cameroun',
   ogDescription: 'Rigueur de la mesure, déontologie professionnelle et technologies d\'avant-garde au Cameroun.'
 })

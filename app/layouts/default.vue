@@ -471,7 +471,7 @@ onUnmounted(() => {
           <div class="space-y-1.5 text-xs md:text-sm">
             <p class="flex items-center gap-2 text-on-primary">
               <span class="material-symbols-outlined text-secondary text-sm">location_on</span>
-              <span>Siège : PK12 - Douala, Cameroun</span>
+              <span>Siège : Bonamoussadi - Douala, Cameroun</span>
             </p>
             <p class="flex items-center gap-2">
               <span class="material-symbols-outlined text-secondary text-sm">call</span>
@@ -483,15 +483,15 @@ onUnmounted(() => {
             </p>
             <p class="flex items-center gap-2">
               <span class="material-symbols-outlined text-secondary text-sm">mail</span>
-              <a href="mailto:contact@globalservicecorp.com" class="hover:text-secondary">contact@globalservicecorp.com</a>
+              <a href="mailto:contact@geomaticsurveys.com" class="hover:text-secondary">contact@geomaticsurveys.com</a>
             </p>
           </div>
         </div>
       </div>
 
       <div class="max-w-container-max mx-auto px-4 md:px-margin-desktop mt-8 pt-6 border-t border-outline-variant/10 text-center opacity-70 font-body-sm text-xs flex flex-col sm:flex-row justify-between items-center gap-2">
-        <span>© 2024 Global Service Corporation. Précision et Excellence.</span>
-        <span>Douala • Yaoundé • Kribi • Zone CEMAC</span>
+        <span>© 2024 Geomatic Surveys. Précision et Excellence.</span>
+        <span>Douala (Bonamoussadi) • Yaoundé • Kribi • Zone CEMAC</span>
       </div>
     </footer>
 

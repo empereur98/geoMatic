@@ -6,9 +6,9 @@ useHead({
 })
 
 useSeoMeta({
-  title: 'Topographie & Foncier au Cameroun : Bornage, Titre Foncier & Immatriculation | Global Service Corp',
-  description: 'Bureau d\'études et géomètres-experts agréés à Douala (PK12). Sécurisez votre terrain, bornage certifié, constitution de dossiers techniques pour titre foncier au Cameroun.',
-  ogTitle: 'Sécurisez votre terrain & Obtenez votre Titre Foncier | Global Service Corp',
+  title: 'Topographie & Foncier au Cameroun : Bornage, Titre Foncier & Immatriculation | Geomatic Surveys',
+  description: 'Bureau d\'études et géomètres-experts agréés à Douala (Bonamoussadi). Sécurisez votre terrain, bornage certifié, constitution de dossiers techniques pour titre foncier au Cameroun.',
+  ogTitle: 'Sécurisez votre terrain & Obtenez votre Titre Foncier | Geomatic Surveys',
   ogDescription: 'Travaux topographiques de précision, lotissement, bornage, accompagnement pour titre foncier et suivi de dossiers au Cameroun.',
   ogImage: 'https://geomaticsurveys.com/images/surveyor_cameroun.jpg'
 })

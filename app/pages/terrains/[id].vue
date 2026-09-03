@@ -217,9 +217,9 @@ useHead({
 })
 
 useSeoMeta({
-  title: `${terrain.value.title} (${terrain.value.refCode}) | Global Service Corp Cameroun`,
+  title: `${terrain.value.title} (${terrain.value.refCode}) | Geomatic Surveys Cameroun`,
   description: `${terrain.value.title} à ${terrain.value.fullLocation}. ${terrain.value.surface} avec titre foncier vérifié et bornage officiel. ${terrain.value.priceTotalFormatted}.`,
-  ogTitle: `${terrain.value.title} - ${terrain.value.cityHighlight} | GSC`,
+  ogTitle: `${terrain.value.title} - ${terrain.value.cityHighlight} | Geomatic Surveys`,
   ogDescription: `Terrain sécurisé de ${terrain.value.surface} à ${terrain.value.cityHighlight}. Titre foncier vérifié et bornage officiel.`,
   ogImage: terrain.value.images[0].url
 })
@@ -362,7 +362,7 @@ useSeoMeta({
             <div class="bg-surface-container-lowest p-5 rounded-xl shadow-sm border border-outline-variant/30 relative">
               <div class="flex items-start justify-between mb-2">
                 <span class="material-symbols-outlined text-secondary text-2xl">share_location</span>
-                <span class="text-[10px] font-bold bg-secondary/15 text-secondary px-2 py-0.5 rounded">CERTIFIÉ GSC</span>
+                <span class="text-[10px] font-bold bg-secondary/15 text-secondary px-2 py-0.5 rounded">CERTIFIÉ GEOMATIC SURVEYS</span>
               </div>
               <h3 class="font-bold text-sm text-primary mb-1">Bornage Physique Certifié</h3>
               <p class="text-xs text-on-surface-variant leading-relaxed">

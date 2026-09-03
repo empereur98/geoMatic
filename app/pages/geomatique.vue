@@ -6,9 +6,9 @@ useHead({
 })
 
 useSeoMeta({
-  title: 'Géomatique & Drones au Cameroun : Cartographie Aérienne, Photogrammétrie & SIG | Global Service Corp',
-  description: 'Expertise de pointe en Géomatique à Douala (PK12). Survol par drone RTK, photogrammétrie 3D, calculs de cubatures, orthophotos et mise en place de bases de données SIG au Cameroun.',
-  ogTitle: 'Vos terrains et projets vus d\'en haut : Géomatique & Drones au Cameroun | Global Service Corp',
+  title: 'Géomatique & Drones au Cameroun : Cartographie Aérienne, Photogrammétrie & SIG | Geomatic Surveys',
+  description: 'Expertise de pointe en Géomatique à Douala (Bonamoussadi). Survol par drone RTK, photogrammétrie 3D, calculs de cubatures, orthophotos et mise en place de bases de données SIG au Cameroun.',
+  ogTitle: 'Vos terrains et projets vus d\'en haut : Géomatique & Drones au Cameroun | Geomatic Surveys',
   ogDescription: 'De la donnée brute à la décision stratégique. Cartographie par drone, MNT 3D et SIG pour vos projets d\'aménagement.',
   ogImage: 'https://geomaticsurveys.com/images/drone_survey_cameroun.jpg'
 })

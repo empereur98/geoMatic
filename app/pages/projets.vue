@@ -6,9 +6,9 @@ useHead({
 })
 
 useSeoMeta({
-  title: 'Nos Réalisations sur le Terrain au Cameroun | Global Service Corporation',
+  title: 'Nos Réalisations sur le Terrain au Cameroun | Geomatic Surveys',
   description: 'Découvrez nos réalisations en topographie, géomatique par drone et génie civil au Cameroun : Viaduc de Douala, Port de Kribi, lotissements à Yaoundé, cubatures et SIG.',
-  ogTitle: 'Chantiers et Projets Réalisés au Cameroun | Global Service Corp',
+  ogTitle: 'Chantiers et Projets Réalisés au Cameroun | Geomatic Surveys',
   ogDescription: 'Plus de 350 missions d\'ingénierie et de sécurisation foncière menées avec succès à Douala, Yaoundé, Kribi et en zone CEMAC.',
   ogImage: 'https://geomaticsurveys.com/images/drone_survey_cameroun.jpg'
 })
@@ -400,7 +400,7 @@ const filteredProjects = computed(() => {
           </div>
 
           <div class="hidden sm:flex items-center gap-4 text-white/60">
-            <span>RÉF : GSC-OPS-2024</span>
+            <span>RÉF : GEO-OPS-2024</span>
             <span>•</span>
             <span>PRÉCISION GNSS : ± 2 MM</span>
             <span>•</span>
@@ -714,7 +714,7 @@ const filteredProjects = computed(() => {
             class="px-6 py-3.5 border border-white/40 hover:bg-white/10 text-white font-label-caps text-xs font-bold rounded-lg transition-colors flex items-center gap-2"
           >
             <span class="material-symbols-outlined text-xl">event</span>
-            <span>PRENDRE RENDEZ-VOUS À L'AGENCE (PK12)</span>
+            <span>PRENDRE RENDEZ-VOUS À L'AGENCE (BONAMOUSSADI)</span>
           </NuxtLink>
         </div>
       </div>
@@ -771,7 +771,7 @@ const filteredProjects = computed(() => {
 
           <div class="mt-6 pt-4 border-t border-outline-variant/20 flex flex-col sm:flex-row gap-3">
             <a 
-              :href="`https://wa.me/237698827952?text=Bonjour%20GSC%2C%20je%20souhaite%20des%20informations%20ou%20un%20devis%20similaire%20au%20projet%20%3A%20${encodeURIComponent(selectedProject.title)}`"
+              :href="`https://wa.me/237698827952?text=Bonjour%20Geomatic%20Surveys%2C%20je%20souhaite%20des%20informations%20ou%20un%20devis%20similaire%20au%20projet%20%3A%20${encodeURIComponent(selectedProject.title)}`"
               target="_blank"
               class="flex-1 py-3 bg-[#25D366] text-white font-label-caps text-xs font-bold rounded-lg flex items-center justify-center gap-2 hover:bg-[#1ebe57] transition-colors shadow"
             >
@@ -795,5 +795,5 @@ const filteredProjects = computed(() => {
 </template>
 
 <style scoped>
-/* Observatoire Géospatial & Projets GSC */
+/* Observatoire Géospatial & Projets Geomatic Surveys */
 </style>

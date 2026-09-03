@@ -191,7 +191,7 @@ const projectTypeHint = computed(() => {
                         </label>
                         <div class="flex items-center gap-1.5 flex-wrap">
                             <span class="text-xs text-on-surface-variant mr-1">Raccourcis :</span>
-                            <button type="button" @click="setQuickLocation('Douala (PK12)', '4.0511° N', '9.7679° E', 45, 55)" class="px-2 py-1 text-xs rounded bg-surface-container-high hover:bg-secondary hover:text-on-secondary transition-colors">Douala</button>
+                            <button type="button" @click="setQuickLocation('Douala (Bonamoussadi)', '4.0811° N', '9.7379° E', 45, 55)" class="px-2 py-1 text-xs rounded bg-surface-container-high hover:bg-secondary hover:text-on-secondary transition-colors">Douala</button>
                             <button type="button" @click="setQuickLocation('Yaoundé', '3.8480° N', '11.5021° E', 60, 40)" class="px-2 py-1 text-xs rounded bg-surface-container-high hover:bg-secondary hover:text-on-secondary transition-colors">Yaoundé</button>
                             <button type="button" @click="setQuickLocation('Kribi', '2.9375° N', '9.9077° E', 40, 75)" class="px-2 py-1 text-xs rounded bg-surface-container-high hover:bg-secondary hover:text-on-secondary transition-colors">Kribi</button>
                             <button type="button" @click="setQuickLocation('Bafoussam', '5.4777° N', '10.4176° E', 50, 25)" class="px-2 py-1 text-xs rounded bg-surface-container-high hover:bg-secondary hover:text-on-secondary transition-colors">Bafoussam</button>

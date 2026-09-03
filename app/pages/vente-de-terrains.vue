@@ -6,9 +6,9 @@ useHead({
 })
 
 useSeoMeta({
-  title: 'Vente de Terrains Sécurisés au Cameroun : Titre Foncier & Terrains Bornés | Global Service Corp',
+  title: 'Vente de Terrains Sécurisés au Cameroun : Titre Foncier & Terrains Bornés | Geomatic Surveys',
   description: 'Achetez votre terrain sans risque au Cameroun (Douala, Yaoundé, Kribi, Obala). Terrains vérifiés par géomètres-experts, bornés et titres fonciers authentiques. Zéro double vente.',
-  ogTitle: 'Terrains Vérifiés et Sécurisés au Cameroun | Global Service Corp',
+  ogTitle: 'Terrains Vérifiés et Sécurisés au Cameroun | Geomatic Surveys',
   ogDescription: 'Chaque terrain est audité par nos géomètres-experts. Titres fonciers vérifiés, bornage certifié et accompagnement notarié.',
   ogImage: 'https://geomaticsurveys.com/images/terrain_kribi_ocean.jpg'
 })
