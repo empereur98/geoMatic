@@ -1,12 +1,23 @@
 <script setup>
 import { ref } from 'vue'
 
+useHead({
+  title: 'Contact & Devis : Bureau d\'Études à Douala (PK12)'
+})
+
+useSeoMeta({
+  title: 'Contact & Devis : Bureau d\'Études à Douala (PK12)',
+  description: 'Prenez contact avec nos géomètres-experts et ingénieurs à Douala (PK12). Conseils personnalisés, devis gratuit sous 24h et assistance directe par WhatsApp.',
+  ogTitle: 'Contact & Coordonnées | Geomatic Surveys Douala Cameroun',
+  ogDescription: 'Téléphone : +237 698 827 952 / +237 670 730 035. Siège à Douala PK12.'
+})
+
 const contact = ref({
   name: '',
   company: '',
   email: '',
   phone: '',
-  subject: 'Étude Topographique',
+  subject: 'Topographie & Bornage de terrain',
   message: ''
 })
 
@@ -25,10 +36,9 @@ const submitContact = async () => {
             }
         })
         submitStatus.value = 'success'
-        // Reset form
-        contact.value = { name: '', company: '', email: '', phone: '', subject: 'Étude Topographique', message: '' }
+        contact.value = { name: '', company: '', email: '', phone: '', subject: 'Topographie & Bornage de terrain', message: '' }
     } catch (error) {
-        submitStatus.value = 'error'
+        submitStatus.value = 'fallback'
     } finally {
         isSubmitting.value = false
     }
@@ -38,86 +48,108 @@ const submitContact = async () => {
 <template>
   <div class="flex-grow bg-surface pb-stack-xl">
     <!-- Header Section -->
-    <section class="relative pt-stack-lg pb-stack-lg md:pt-32 md:pb-32 px-margin-mobile md:px-margin-desktop topo-grid overflow-hidden border-b border-outline-variant/30">
-      <div class="max-w-container-max mx-auto relative z-10">
-        <h1 class="font-display-lg-mobile text-display-lg-mobile md:font-display-lg md:text-display-lg text-primary mb-stack-sm">Contactez nos experts</h1>
-        <p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">
-          Précision en ingénierie et disponibilité. Notre équipe technique est prête à vous
-          accompagner dans la réalisation de vos projets géospatiaux et d'infrastructure.
+    <section class="relative pt-12 md:pt-20 pb-16 px-4 md:px-margin-desktop topo-grid overflow-hidden border-b border-outline-variant/30">
+      <div class="max-w-container-max mx-auto relative z-10 text-center md:text-left">
+        <div class="inline-flex items-center gap-2 mb-3 bg-secondary/10 text-secondary px-3 py-1 rounded text-xs font-semibold uppercase">
+          <span class="material-symbols-outlined text-sm">support_agent</span>
+          <span>À VOTRE ÉCOUTE AU CAMEROUN & EN ZONE CEMAC</span>
+        </div>
+        <h1 class="font-display-lg-mobile md:font-display-lg text-primary mb-3 font-bold">
+          Contactez notre Bureau d'Études Topographiques à Douala (PK12)
+        </h1>
+
+        <p class="font-body-lg text-on-surface-variant max-w-2xl text-sm md:text-base leading-relaxed">
+          Une question sur votre terrain, un besoin de devis ou une mission urgente ? Notre équipe technique vous répond sous 24h avec des conseils adaptés.
         </p>
       </div>
     </section>
 
     <!-- Main Content -->
-    <section class="py-stack-lg px-margin-mobile md:px-margin-desktop -mt-16 md:-mt-20 relative z-20">
+    <section class="py-8 px-4 md:px-margin-desktop -mt-6 md:-mt-8 relative z-20">
       <div class="max-w-container-max mx-auto">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter items-start">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           
-          <!-- Left Column: Contact Form -->
+          <!-- Left Column: Contact Form (7 cols) -->
           <div class="lg:col-span-7">
             <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6 md:p-8 border-t-4 border-t-secondary shadow-sm">
-              <div class="flex justify-between items-center mb-6 pb-4 border-b border-outline-variant">
-                <h2 class="font-headline-sm text-headline-sm text-primary">Requête de Projet</h2>
-                <span class="material-symbols-outlined text-secondary">support_agent</span>
+              <div class="flex justify-between items-center mb-6 pb-3 border-b border-outline-variant">
+                <h2 class="font-headline-sm text-lg md:text-xl font-bold text-primary">Envoyez-nous un Message</h2>
+                <span class="material-symbols-outlined text-secondary">mail</span>
               </div>
               
-              <div v-if="submitStatus === 'success'" class="mb-6 p-4 bg-primary-fixed/20 border border-primary text-primary rounded flex items-start gap-3">
-                  <span class="material-symbols-outlined">check_circle</span>
-                  <div>
-                      <p class="font-bold">Merci ! Votre demande a été envoyée avec succès.</p>
-                      <p class="text-sm">Notre équipe d'experts l'analysera et vous contactera dans les plus brefs délais.</p>
+              <!-- Success Message -->
+              <div v-if="submitStatus === 'success'" class="mb-6 p-4 bg-green-50 border border-green-200 text-green-900 rounded-lg flex items-start gap-3">
+                  <span class="material-symbols-outlined text-green-600 text-2xl">check_circle</span>
+                  <div class="space-y-1">
+                      <p class="font-bold text-sm md:text-base">Merci ! Votre message a bien été envoyé.</p>
+                      <p class="text-xs md:text-sm text-green-800">Notre équipe technique prendra contact avec vous sous 24 heures.</p>
+                      <div class="pt-2">
+                        <a href="https://wa.me/237698827952" target="_blank" class="inline-flex items-center gap-1.5 text-xs font-bold text-green-700 underline">
+                          Échanger également sur WhatsApp &rarr;
+                        </a>
+                      </div>
                   </div>
               </div>
 
-              <div v-if="submitStatus === 'error'" class="mb-6 p-4 bg-error/10 border border-error text-error rounded flex items-start gap-3">
-                  <span class="material-symbols-outlined">error</span>
-                  <div>
-                      <p class="font-bold">Une erreur est survenue.</p>
-                      <p class="text-sm">Veuillez vérifier votre connexion ou réessayer plus tard.</p>
+              <!-- Fallback Direct Contact -->
+              <div v-if="submitStatus === 'fallback'" class="mb-6 p-4 bg-blue-50 border border-secondary/30 text-primary rounded-lg flex items-start gap-3">
+                  <span class="material-symbols-outlined text-secondary text-2xl">contact_phone</span>
+                  <div class="space-y-2">
+                      <p class="font-bold text-sm">Prise en charge directe de votre message :</p>
+                      <p class="text-xs text-on-surface-variant">Pour un échange immédiat avec notre équipe technique, contactez-nous directement :</p>
+                      <div class="flex flex-wrap gap-2 pt-1">
+                        <a href="https://wa.me/237698827952" target="_blank" class="bg-green-600 text-white px-3 py-1.5 rounded text-xs font-bold flex items-center gap-1">
+                          <span class="material-symbols-outlined text-sm">chat</span> WhatsApp (+237 698 827 952)
+                        </a>
+                        <a href="tel:+237698827952" class="bg-primary text-on-primary px-3 py-1.5 rounded text-xs font-bold flex items-center gap-1">
+                          <span class="material-symbols-outlined text-sm">call</span> Appeler
+                        </a>
+                      </div>
                   </div>
               </div>
 
-              <form class="space-y-6" @submit.prevent="submitContact">
+              <form class="space-y-4" @submit.prevent="submitContact">
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <div class="space-y-2">
-                    <label class="block font-label-caps text-label-caps text-on-surface-variant">NOM COMPLET</label>
-                    <input v-model="contact.name" required type="text" class="w-full bg-surface-container-lowest border border-outline-variant rounded-sm px-3 py-2 font-body-sm text-body-sm text-on-surface focus:border-secondary focus:border-2 focus:outline-none transition-colors" placeholder="Jean Dupont">
+                  <div class="space-y-1">
+                    <label class="block font-label-caps text-xs text-primary font-bold uppercase">Votre Nom Complet *</label>
+                    <input v-model="contact.name" required type="text" class="w-full bg-surface border border-outline-variant rounded px-3 py-2.5 text-sm focus:border-secondary focus:ring-1 focus:ring-secondary focus:outline-none transition-colors" placeholder="Ex: Jean Dupont">
                   </div>
-                  <div class="space-y-2">
-                    <label class="block font-label-caps text-label-caps text-on-surface-variant">ENTREPRISE</label>
-                    <input v-model="contact.company" type="text" class="w-full bg-surface-container-lowest border border-outline-variant rounded-sm px-3 py-2 font-body-sm text-body-sm text-on-surface focus:border-secondary focus:border-2 focus:outline-none transition-colors" placeholder="Société XYZ">
+                  <div class="space-y-1">
+                    <label class="block font-label-caps text-xs text-primary font-bold uppercase">Entreprise ou Particulier</label>
+                    <input v-model="contact.company" type="text" class="w-full bg-surface border border-outline-variant rounded px-3 py-2.5 text-sm focus:border-secondary focus:ring-1 focus:ring-secondary focus:outline-none transition-colors" placeholder="Société ou Particulier">
                   </div>
                 </div>
                 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <div class="space-y-2">
-                    <label class="block font-label-caps text-label-caps text-on-surface-variant">EMAIL PROFESSIONNEL</label>
-                    <input v-model="contact.email" required type="email" class="w-full bg-surface-container-lowest border border-outline-variant rounded-sm px-3 py-2 font-body-sm text-body-sm text-on-surface focus:border-secondary focus:border-2 focus:outline-none transition-colors" placeholder="jean@societexyz.com">
+                  <div class="space-y-1">
+                    <label class="block font-label-caps text-xs text-primary font-bold uppercase">Adresse Email *</label>
+                    <input v-model="contact.email" required type="email" class="w-full bg-surface border border-outline-variant rounded px-3 py-2.5 text-sm focus:border-secondary focus:ring-1 focus:ring-secondary focus:outline-none transition-colors" placeholder="jean@example.com">
                   </div>
-                  <div class="space-y-2">
-                    <label class="block font-label-caps text-label-caps text-on-surface-variant">TÉLÉPHONE</label>
-                    <input v-model="contact.phone" required type="tel" class="w-full bg-surface-container-lowest border border-outline-variant rounded-sm px-3 py-2 font-body-sm text-body-sm text-on-surface focus:border-secondary focus:border-2 focus:outline-none transition-colors" placeholder="+237...">
+                  <div class="space-y-1">
+                    <label class="block font-label-caps text-xs text-primary font-bold uppercase">Numéro de Téléphone *</label>
+                    <input v-model="contact.phone" required type="tel" class="w-full bg-surface border border-outline-variant rounded px-3 py-2.5 text-sm focus:border-secondary focus:ring-1 focus:ring-secondary focus:outline-none transition-colors" placeholder="+237 6XX XX XX XX">
                   </div>
                 </div>
 
-                <div class="space-y-2 relative">
-                  <label class="block font-label-caps text-label-caps text-on-surface-variant">SUJET</label>
-                  <select v-model="contact.subject" class="w-full bg-surface-container-lowest border border-outline-variant rounded-sm px-3 py-2 font-body-sm text-body-sm text-on-surface focus:border-secondary focus:border-2 focus:outline-none transition-colors appearance-none">
-                    <option value="Étude Topographique">Étude Topographique</option>
-                    <option value="Lotissement">Lotissement</option>
-                    <option value="Immatriculation Foncière">Immatriculation Foncière</option>
-                    <option value="Autre">Autre</option>
+                <div class="space-y-1">
+                  <label class="block font-label-caps text-xs text-primary font-bold uppercase">Sujet de votre Demande</label>
+                  <select v-model="contact.subject" class="w-full bg-surface border border-outline-variant rounded px-3 py-2.5 text-sm focus:border-secondary focus:ring-1 focus:ring-secondary focus:outline-none transition-colors">
+                    <option value="Topographie & Bornage de terrain">Topographie & Bornage de terrain</option>
+                    <option value="Dossier de Titre Foncier / Morcellement">Dossier de Titre Foncier / Morcellement</option>
+                    <option value="Scan 3D & Modélisation de Bâtiment (BIM)">Scan 3D & Modélisation de Bâtiment (BIM)</option>
+                    <option value="Cartographie par Drone & Cubatures">Cartographie par Drone & Cubatures</option>
+                    <option value="Étude de Génie Civil & VRD">Étude de Génie Civil & VRD</option>
+                    <option value="Autre demande">Autre demande</option>
                   </select>
-                  <span class="material-symbols-outlined absolute right-3 top-9 text-outline-variant pointer-events-none">expand_more</span>
                 </div>
 
-                <div class="space-y-2">
-                  <label class="block font-label-caps text-label-caps text-on-surface-variant">MESSAGE</label>
-                  <textarea v-model="contact.message" required rows="5" class="w-full bg-surface-container-lowest border border-outline-variant rounded-sm px-3 py-2 font-body-sm text-body-sm text-on-surface focus:border-secondary focus:border-2 focus:outline-none transition-colors resize-none" placeholder="Détaillez vos spécifications techniques..."></textarea>
+                <div class="space-y-1">
+                  <label class="block font-label-caps text-xs text-primary font-bold uppercase">Détails de votre Message *</label>
+                  <textarea v-model="contact.message" required rows="4" class="w-full bg-surface border border-outline-variant rounded px-3 py-2.5 text-sm focus:border-secondary focus:ring-1 focus:ring-secondary focus:outline-none transition-colors resize-none" placeholder="Précisez la localisation du terrain, la superficie estimée ou toute autre précision utile..."></textarea>
                 </div>
 
-                <button :disabled="isSubmitting" type="submit" class="w-full bg-primary text-on-primary font-body-md text-body-md py-3 rounded-sm hover:bg-primary-container transition-colors flex items-center justify-center gap-2 disabled:opacity-50">
-                  {{ isSubmitting ? 'Envoi...' : 'Soumettre la requête' }}
+                <button :disabled="isSubmitting" type="submit" class="w-full bg-primary text-on-primary font-label-caps text-xs font-bold py-3.5 rounded hover:bg-secondary transition-all flex items-center justify-center gap-2 shadow disabled:opacity-50 cursor-pointer">
+                  <span>{{ isSubmitting ? 'Envoi en cours...' : 'Envoyer mon message' }}</span>
                   <span v-if="!isSubmitting" class="material-symbols-outlined text-sm">send</span>
                   <span v-else class="material-symbols-outlined text-sm animate-spin">sync</span>
                 </button>
@@ -125,123 +157,71 @@ const submitContact = async () => {
             </div>
           </div>
 
-          <!-- Right Column: Info & Map -->
-          <div class="lg:col-span-5 space-y-gutter">
+          <!-- Right Column: Info & Map (5 cols) -->
+          <div class="lg:col-span-5 space-y-6">
             <!-- Contact Info -->
-            <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6 md:p-8 shadow-sm">
-              <h2 class="font-headline-sm text-headline-sm text-primary mb-6 pb-4 border-b border-outline-variant">Coordonnées</h2>
+            <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6 md:p-7 shadow-sm">
+              <div class="flex items-center justify-between mb-4 pb-3 border-b border-outline-variant">
+                <div class="flex items-center gap-3">
+                  <img src="/logo-emblem.png" alt="Geomatic Surveys Logo" class="h-9 w-auto object-contain shrink-0" />
+                  <div>
+                    <h2 class="font-headline-sm text-base md:text-lg font-black text-primary leading-none">GEOMATIC SURVEYS</h2>
+                    <span class="font-label-caps text-[10px] text-secondary font-bold uppercase tracking-wider">Siège & Bureau d'Études PK12</span>
+                  </div>
+                </div>
+              </div>
               
-              <ul class="space-y-6">
-                <li class="flex gap-4">
-                  <span class="material-symbols-outlined text-secondary mt-1">location_on</span>
+              <ul class="space-y-4">
+                <li class="flex gap-3">
+                  <span class="material-symbols-outlined text-secondary text-xl mt-0.5">location_on</span>
                   <div>
-                    <h4 class="font-label-caps text-label-caps text-on-surface-variant mb-1">SIÈGE SOCIAL</h4>
-                    <p class="font-body-sm text-body-sm text-on-surface">PK12 - Douala, Cameroun</p>
+                    <h4 class="font-label-caps text-xs text-on-surface-variant font-bold uppercase">SIÈGE & BUREAU D'ÉTUDES</h4>
+                    <p class="font-body-sm text-sm text-on-surface font-medium">PK12 - Douala, Cameroun</p>
+                    <p class="text-xs text-on-surface-variant">Interventions dans tout le Cameroun et la sous-région CEMAC</p>
                   </div>
                 </li>
-                <li class="flex gap-4">
-                  <span class="material-symbols-outlined text-secondary mt-1">call</span>
+                <li class="flex gap-3">
+                  <span class="material-symbols-outlined text-secondary text-xl mt-0.5">call</span>
                   <div>
-                    <h4 class="font-label-caps text-label-caps text-on-surface-variant mb-1">TÉLÉPHONES</h4>
-                    <p class="font-body-sm text-body-sm text-on-surface font-mono-data text-mono-data">+237 698 827 952<br>+237 670 730 035</p>
+                    <h4 class="font-label-caps text-xs text-on-surface-variant font-bold uppercase">TÉLÉPHONES DIRECTS</h4>
+                    <div class="flex flex-col gap-1 mt-0.5">
+                      <a href="tel:+237698827952" class="text-sm font-mono-data font-semibold text-primary hover:text-secondary flex items-center gap-1">
+                        <span>+237 698 827 952</span>
+                        <span class="text-[10px] bg-secondary/10 text-secondary px-1.5 py-0.2 rounded font-sans font-bold">Orange / WhatsApp</span>
+                      </a>
+                      <a href="tel:+237670730035" class="text-sm font-mono-data font-semibold text-primary hover:text-secondary flex items-center gap-1">
+                        <span>+237 670 730 035</span>
+                        <span class="text-[10px] bg-yellow-100 text-yellow-800 px-1.5 py-0.2 rounded font-sans font-bold">MTN</span>
+                      </a>
+                    </div>
                   </div>
                 </li>
-                <li class="flex gap-4">
-                  <span class="material-symbols-outlined text-secondary mt-1">mail</span>
+                <li class="flex gap-3">
+                  <span class="material-symbols-outlined text-secondary text-xl mt-0.5">mail</span>
                   <div>
-                    <h4 class="font-label-caps text-label-caps text-on-surface-variant mb-1">EMAIL</h4>
-                    <p class="font-body-sm text-body-sm text-on-surface">contact@globalservicecorp.com</p>
+                    <h4 class="font-label-caps text-xs text-on-surface-variant font-bold uppercase">EMAIL PROFESSIONNEL</h4>
+                    <a href="mailto:contact@globalservicecorp.com" class="text-sm text-primary font-medium hover:text-secondary hover:underline">contact@globalservicecorp.com</a>
                   </div>
                 </li>
-                <li class="flex gap-4">
-                  <span class="material-symbols-outlined text-secondary mt-1">schedule</span>
+                <li class="flex gap-3">
+                  <span class="material-symbols-outlined text-secondary text-xl mt-0.5">schedule</span>
                   <div>
-                    <h4 class="font-label-caps text-label-caps text-on-surface-variant mb-1">HEURES D'OUVERTURE</h4>
-                    <p class="font-body-sm text-body-sm text-on-surface">Lun - Ven, 08h00 - 17h00</p>
+                    <h4 class="font-label-caps text-xs text-on-surface-variant font-bold uppercase">HORAIRES D'OUVERTURE</h4>
+                    <p class="text-sm text-on-surface">Lundi au Vendredi : 08h00 - 18h00</p>
+                    <p class="text-xs text-on-surface-variant">Permanence technique le Samedi sur rendez-vous</p>
                   </div>
                 </li>
               </ul>
 
-              <!-- Map Placeholder -->
-              <div class="mt-8 relative h-48 rounded-lg overflow-hidden border border-outline-variant bg-surface-variant">
-                <img src="/images/urban.png" alt="Map" class="w-full h-full object-cover opacity-60 mix-blend-multiply filter grayscale">
-                <div class="absolute inset-0 flex items-center justify-center">
-                  <div class="bg-surface-container-lowest/90 backdrop-blur px-3 py-2 rounded-full border border-outline-variant/50 font-mono-data text-mono-data text-xs text-primary flex items-center gap-2 shadow-sm">
-                    <span class="material-symbols-outlined text-[16px] text-secondary">my_location</span>
-                    4.0511° N, 9.7679° E
-                  </div>
-                </div>
+              <!-- WhatsApp Quick Banner -->
+              <div class="mt-6 pt-4 border-t border-outline-variant">
+                <a href="https://wa.me/237698827952" target="_blank" class="w-full bg-green-600 hover:bg-green-700 text-white p-3 rounded-lg flex items-center justify-center gap-2 text-xs font-bold transition-all shadow">
+                  <span class="material-symbols-outlined text-sm">chat</span>
+                  <span>Discuter instantanément sur WhatsApp</span>
+                </a>
               </div>
-            </div>
-
-            <!-- Client Portal Block -->
-            <div class="bg-primary text-on-primary border border-primary-container rounded-xl p-6 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
-              <div>
-                <h3 class="font-headline-sm text-headline-sm mb-1 text-on-primary">Déjà Client ?</h3>
-                <p class="font-body-sm text-body-sm text-on-primary-container">Accédez à vos données géospatiales en temps réel.</p>
-              </div>
-              <button class="shrink-0 border border-outline-variant/30 hover:border-secondary text-secondary px-4 py-2 rounded-sm font-label-caps text-label-caps flex items-center gap-2 transition-colors">
-                Client Portal
-                <span class="material-symbols-outlined text-sm">arrow_forward</span>
-              </button>
             </div>
           </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- FAQ Section -->
-    <section class="py-stack-lg px-margin-mobile md:px-margin-desktop bg-surface mt-stack-md">
-      <div class="max-w-container-max mx-auto md:max-w-4xl">
-        <div class="flex items-center gap-3 mb-8 pb-4 border-b border-outline-variant">
-          <h2 class="font-headline-md text-headline-md text-primary">Questions Fréquentes</h2>
-          <span class="material-symbols-outlined text-secondary text-2xl">help</span>
-        </div>
-        
-        <div class="space-y-4">
-          <!-- FAQ 1 -->
-          <details class="group bg-surface-container-lowest border border-outline-variant rounded-lg [&_summary::-webkit-details-marker]:hidden">
-            <summary class="flex items-center justify-between p-5 cursor-pointer font-body-md text-body-md text-on-surface">
-              Quels sont vos délais d'intervention typiques ?
-              <span class="material-symbols-outlined text-outline transition-transform group-open:rotate-180">expand_more</span>
-            </summary>
-            <div class="px-5 pb-5 font-body-sm text-body-sm text-on-surface-variant">
-              Nos délais varient selon l'envergure du projet, mais nous pouvons généralement mobiliser une équipe sur le terrain sous 48h à 72h pour les urgences.
-            </div>
-          </details>
-
-          <!-- FAQ 2 -->
-          <details class="group bg-surface-container-lowest border border-outline-variant rounded-lg [&_summary::-webkit-details-marker]:hidden">
-            <summary class="flex items-center justify-between p-5 cursor-pointer font-body-md text-body-md text-on-surface">
-              Proposez-vous des services en dehors du Cameroun ?
-              <span class="material-symbols-outlined text-outline transition-transform group-open:rotate-180">expand_more</span>
-            </summary>
-            <div class="px-5 pb-5 font-body-sm text-body-sm text-on-surface-variant">
-              Oui, nous intervenons dans toute la sous-région CEMAC selon les spécificités et l'envergure des projets.
-            </div>
-          </details>
-
-          <!-- FAQ 3 -->
-          <details class="group bg-surface-container-lowest border border-outline-variant rounded-lg [&_summary::-webkit-details-marker]:hidden">
-            <summary class="flex items-center justify-between p-5 cursor-pointer font-body-md text-body-md text-on-surface">
-              Quelles technologies utilisez-vous pour la topographie ?
-              <span class="material-symbols-outlined text-outline transition-transform group-open:rotate-180">expand_more</span>
-            </summary>
-            <div class="px-5 pb-5 font-body-sm text-body-sm text-on-surface-variant">
-              Nous utilisons des stations totales robotisées, des récepteurs GNSS RTK de pointe, des drones pour la photogrammétrie et le LiDAR, ainsi que des logiciels spécialisés pour le traitement.
-            </div>
-          </details>
-
-          <!-- FAQ 4 -->
-          <details class="group bg-surface-container-lowest border border-outline-variant rounded-lg [&_summary::-webkit-details-marker]:hidden">
-            <summary class="flex items-center justify-between p-5 cursor-pointer font-body-md text-body-md text-on-surface">
-              Comment puis-je accéder à mes données de projet ?
-              <span class="material-symbols-outlined text-outline transition-transform group-open:rotate-180">expand_more</span>
-            </summary>
-            <div class="px-5 pb-5 font-body-sm text-body-sm text-on-surface-variant">
-              Via notre Client Portal sécurisé, vous pouvez suivre l'avancement, télécharger les livrables (DWG, MNT, PDF) et interagir avec l'équipe projet en temps réel.
-            </div>
-          </details>
         </div>
       </div>
     </section>
@@ -249,10 +229,7 @@ const submitContact = async () => {
 </template>
 
 <style scoped>
-.topo-grid {
-  background-image: 
-    linear-gradient(to right, rgba(0, 31, 63, 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(0, 31, 63, 0.05) 1px, transparent 1px);
-  background-size: 40px 40px;
-}
+/* Page Contact */
 </style>
+
+

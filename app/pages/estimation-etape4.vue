@@ -1,14 +1,24 @@
 <script setup>
 import { computed, ref } from 'vue'
 
+useHead({
+  title: 'Finalisation du Devis & Envoi du Dossier (Étape 4)'
+})
+
+useSeoMeta({
+  title: 'Finalisation du Devis & Envoi du Dossier (Étape 4)',
+  description: 'Étape 4 du simulateur de devis topographique : indiquez vos coordonnées pour recevoir votre devis chiffré par email et WhatsApp.',
+  robots: 'noindex, follow'
+})
+
 const form = useState('estimation-form', () => ({
-  projectType: 'scan3d',
+  projectType: 'topographie',
   address: '',
-  gps: '',
-  terrainType: '',
+  gps: '4.0511° N, 9.7679° E (Douala)',
+  terrainType: 'flat',
   areaValue: '',
-  areaUnit: 'ha',
-  deliverables: ['3d_models'],
+  areaUnit: 'm2',
+  deliverables: ['2d_plans'],
   urgency: 'standard'
 }))
 
@@ -22,6 +32,7 @@ const contact = ref({
 
 const isSubmitting = ref(false)
 const submitStatus = ref(null)
+const referenceNumber = ref('GEO-' + Math.floor(100000 + Math.random() * 900000))
 
 const submitEstimation = async () => {
     isSubmitting.value = true
@@ -31,13 +42,15 @@ const submitEstimation = async () => {
             method: 'POST',
             body: {
                 type: 'estimation',
+                reference: referenceNumber.value,
                 contact: contact.value,
                 estimation: form.value
             }
         })
         submitStatus.value = 'success'
     } catch (error) {
-        submitStatus.value = 'error'
+        // Mode dégradé bienveillant si SMTP offline
+        submitStatus.value = 'fallback'
     } finally {
         isSubmitting.value = false
     }
@@ -45,202 +58,273 @@ const submitEstimation = async () => {
 
 const formattedProjectType = computed(() => {
     const map = {
-        'topographie': 'Topographie',
-        'scan3d': 'Scan 3D LiDAR',
-        'photogrammetrie': 'Photogrammétrie',
-        'geniecivil': 'Étude de Génie Civil'
+        'topographie': 'Topographie & Bornage',
+        'scan3d': 'Scan 3D & Bâtiment (BIM)',
+        'photogrammetrie': 'Drone & Vue Aérienne',
+        'geniecivil': 'Génie Civil & VRD'
     }
     return map[form.value.projectType] || 'Non spécifié'
 })
 
 const formattedTerrain = computed(() => {
     const map = {
-        'flat': 'Plat / Aménagé',
-        'hilly': 'Accidenté / Relief complexe',
-        'urban': 'Urbain Dense',
-        'industrial': 'Zone Industrielle'
+        'flat': 'Terrain Plat / Viabilisé',
+        'hilly': 'Relief accidenté / Colline / Pente',
+        'urban': 'Zone Urbaine dense',
+        'wetland': 'Zone marécageuse / Bord d\'eau',
+        'industrial': 'Zone industrielle / Chantier'
     }
     return map[form.value.terrainType] || 'Non spécifié'
 })
 
 const formattedDeliverables = computed(() => {
     const map = {
-        '2d_plans': 'Plans 2D',
-        '3d_models': 'Modèles 3D (BIM)',
-        'orthophotos': 'Orthophotos',
-        'tech_reports': 'Rapports Techniques'
+        '2d_plans': 'Plans 2D & Bornage',
+        '3d_models': 'Modèles 3D & BIM',
+        'orthophotos': 'Photos Aériennes par Drone',
+        'tech_reports': 'Rapport & Visa Technique'
     }
     return form.value.deliverables.map(d => map[d] || d)
 })
+
+const formattedUrgency = computed(() => {
+    return form.value.urgency === 'express' ? 'Express Prioritaire (48h-72h)' : 'Standard (5 à 7 jours)'
+})
+
+const whatsappSuccessUrl = computed(() => {
+    const msg = `Bonjour, je viens d'effectuer une demande d'estimation (Réf : ${referenceNumber.value}) pour mon projet de ${formattedProjectType.value}.`
+    return `https://wa.me/237698827952?text=${encodeURIComponent(msg)}`
+})
+
+const whatsappFallbackUrl = computed(() => {
+    const loc = form.value.address || 'Cameroun'
+    const msg = `Bonjour Geomatic, je souhaite finaliser mon estimation pour : ${formattedProjectType.value} à ${loc}.`
+    return `https://wa.me/237698827952?text=${encodeURIComponent(msg)}`
+})
+
+const printSummary = () => {
+    if (typeof window !== 'undefined') {
+        window.print()
+    }
+}
 </script>
 
 <template>
-  <div class="bg-background text-on-background min-h-screen flex flex-col font-body-md antialiased topo-bg">
+  <div class="bg-surface text-on-surface min-h-screen flex flex-col font-body-md antialiased">
     <!-- Main Content Canvas -->
-    <main class="flex-grow pt-24 pb-stack-xl px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto w-full">
+    <main class="flex-grow pt-8 pb-stack-xl px-4 md:px-margin-desktop max-w-container-max mx-auto w-full">
+        
         <!-- Header Section -->
-        <div class="mb-stack-lg">
-            <div class="flex items-center gap-2 mb-stack-xs">
-                <span class="w-2 h-2 rounded-full bg-secondary pulse-dot"></span>
-                <span class="font-mono-data text-mono-data text-secondary uppercase tracking-wider">Step 04 / 04</span>
+        <div class="mb-6">
+            <div class="inline-flex items-center gap-2 mb-2 bg-secondary/10 text-secondary px-2.5 py-1 rounded text-xs font-semibold">
+                <span class="w-2 h-2 rounded-full bg-secondary"></span>
+                <span>ÉTAPE 4 SUR 4 • FINALISATION & CONTACT</span>
             </div>
-            <h1 class="font-display-lg-mobile text-display-lg-mobile md:font-display-lg md:text-display-lg text-primary mb-stack-sm">
-                Finalize Project Details
+            <h1 class="font-headline-md text-headline-md text-primary font-bold">
+                Où devons-nous vous transmettre votre devis technique ?
             </h1>
-            <p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">
-                Please provide your contact information to receive the comprehensive geospatial engineering estimate.
+            <p class="font-body-md text-on-surface-variant max-w-2xl text-sm md:text-base">
+                Renseignez vos coordonnées pour recevoir l'évaluation complète par email et être contacté par notre ingénieur chargé d'affaires.
             </p>
         </div>
 
-        <!-- Stepper -->
-        <div class="w-full mb-stack-lg">
-            <div class="flex items-center justify-between relative">
-                <div class="absolute left-0 top-1/2 -translate-y-1/2 w-full h-px bg-outline-variant -z-10"></div>
-                <div class="absolute left-0 top-1/2 -translate-y-1/2 w-3/4 h-[2px] bg-secondary -z-10"></div>
-                <div class="flex flex-col items-center gap-2 bg-background px-2">
-                    <div class="w-8 h-8 rounded-full bg-secondary text-on-secondary flex items-center justify-center font-label-caps text-label-caps">
-                        <span class="material-symbols-outlined text-[16px]">check</span>
-                    </div>
-                    <span class="font-label-caps text-label-caps text-on-surface-variant hidden md:block">Project Type</span>
-                </div>
-                <div class="flex flex-col items-center gap-2 bg-background px-2">
-                    <div class="w-8 h-8 rounded-full bg-secondary text-on-secondary flex items-center justify-center font-label-caps text-label-caps">
-                        <span class="material-symbols-outlined text-[16px]">check</span>
-                    </div>
-                    <span class="font-label-caps text-label-caps text-on-surface-variant hidden md:block">Site Details</span>
-                </div>
-                <div class="flex flex-col items-center gap-2 bg-background px-2">
-                    <div class="w-8 h-8 rounded-full bg-secondary text-on-secondary flex items-center justify-center font-label-caps text-label-caps">
-                        <span class="material-symbols-outlined text-[16px]">check</span>
-                    </div>
-                    <span class="font-label-caps text-label-caps text-on-surface-variant hidden md:block">Services</span>
-                </div>
-                <div class="flex flex-col items-center gap-2 bg-background px-2">
-                    <div class="w-8 h-8 rounded-full border-2 border-secondary bg-surface-container-lowest text-secondary flex items-center justify-center font-label-caps text-label-caps">
-                        04
-                    </div>
-                    <span class="font-label-caps text-label-caps text-secondary hidden md:block">Contact</span>
-                </div>
+        <!-- Unified Stepper -->
+        <div class="bg-surface-container-lowest border border-outline-variant rounded p-3 md:p-4 mb-6 flex items-center justify-between overflow-x-auto shadow-sm">
+            <!-- Step 1 -->
+            <NuxtLink to="/estimation" class="flex items-center gap-2 text-secondary font-semibold whitespace-nowrap hover:underline">
+                <span class="w-6 h-6 rounded-full bg-secondary text-on-secondary flex items-center justify-center font-mono-data text-xs">
+                    <span class="material-symbols-outlined text-[14px]">check</span>
+                </span>
+                <span class="text-xs md:text-sm font-label-caps uppercase">1. Projet</span>
+            </NuxtLink>
+            <div class="h-px w-6 md:w-12 bg-secondary shrink-0"></div>
+            <!-- Step 2 -->
+            <NuxtLink to="/estimation-etape2" class="flex items-center gap-2 text-secondary font-semibold whitespace-nowrap hover:underline">
+                <span class="w-6 h-6 rounded-full bg-secondary text-on-secondary flex items-center justify-center font-mono-data text-xs">
+                    <span class="material-symbols-outlined text-[14px]">check</span>
+                </span>
+                <span class="text-xs md:text-sm font-label-caps uppercase">2. Terrain</span>
+            </NuxtLink>
+            <div class="h-px w-6 md:w-12 bg-secondary shrink-0"></div>
+            <!-- Step 3 -->
+            <NuxtLink to="/estimation-etape3" class="flex items-center gap-2 text-secondary font-semibold whitespace-nowrap hover:underline">
+                <span class="w-6 h-6 rounded-full bg-secondary text-on-secondary flex items-center justify-center font-mono-data text-xs">
+                    <span class="material-symbols-outlined text-[14px]">check</span>
+                </span>
+                <span class="text-xs md:text-sm font-label-caps uppercase">3. Livrables</span>
+            </NuxtLink>
+            <div class="h-px w-6 md:w-12 bg-secondary shrink-0"></div>
+            <!-- Step 4 (Active) -->
+            <div class="flex items-center gap-2 text-secondary font-semibold border-b-2 border-secondary pb-1 whitespace-nowrap">
+                <span class="w-6 h-6 rounded-full bg-secondary text-on-secondary flex items-center justify-center font-mono-data text-xs">4</span>
+                <span class="text-xs md:text-sm font-label-caps uppercase">Devis & Contact</span>
             </div>
         </div>
 
         <!-- Two Column Layout -->
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter items-start">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            
             <!-- Lead Capture Form (Left Column, 8 cols) -->
-            <div class="lg:col-span-8 bento-card bg-surface-container-lowest rounded-lg p-stack-md border border-outline-variant">
-                <h2 class="font-headline-sm text-headline-sm text-primary mb-stack-md flex items-center gap-2">
-                    <span class="material-symbols-outlined text-secondary">contact_mail</span>
-                    Contact Information
-                </h2>
+            <div class="lg:col-span-8 bg-surface-container-lowest rounded p-6 md:p-8 border border-outline-variant shadow-sm">
                 
-                <div v-if="submitStatus === 'success'" class="mb-6 p-4 bg-primary-fixed/20 border border-primary text-primary rounded flex items-start gap-3">
-                    <span class="material-symbols-outlined">check_circle</span>
-                    <div>
-                        <p class="font-bold">Merci ! Votre demande a été envoyée avec succès.</p>
-                        <p class="text-sm">Notre équipe d'experts l'analysera et vous contactera dans les plus brefs délais.</p>
+                <!-- Success State -->
+                <div v-if="submitStatus === 'success'" class="space-y-6 text-center py-6">
+                    <div class="w-16 h-16 bg-green-100 text-green-700 rounded-full flex items-center justify-center mx-auto">
+                        <span class="material-symbols-outlined text-4xl">check_circle</span>
                     </div>
-                </div>
+                    <div>
+                        <h2 class="font-headline-md text-2xl font-bold text-primary mb-2">Demande d'estimation transmise avec succès !</h2>
+                        <p class="font-body-md text-on-surface-variant max-w-lg mx-auto">
+                            Merci pour votre confiance. Votre dossier porte la référence <strong class="text-secondary font-mono-data">{{ referenceNumber }}</strong>. Un ingénieur géomaticien analyse vos paramètres et vous répond sous 24h.
+                        </p>
+                    </div>
 
-                <div v-if="submitStatus === 'error'" class="mb-6 p-4 bg-error/10 border border-error text-error rounded flex items-start gap-3">
-                    <span class="material-symbols-outlined">error</span>
-                    <div>
-                        <p class="font-bold">Une erreur est survenue.</p>
-                        <p class="text-sm">Veuillez vérifier votre connexion ou réessayer plus tard. (Assurez-vous que le serveur SMTP est bien configuré).</p>
+                    <div class="p-4 bg-surface rounded border border-outline-variant/60 max-w-md mx-auto text-left space-y-2 text-sm">
+                        <div class="flex justify-between"><span class="text-on-surface-variant">Demandeur :</span> <strong class="text-primary">{{ contact.fullName }}</strong></div>
+                        <div class="flex justify-between"><span class="text-on-surface-variant">Téléphone :</span> <strong class="text-primary">{{ contact.phone }}</strong></div>
+                        <div class="flex justify-between"><span class="text-on-surface-variant">Type d'intervention :</span> <strong class="text-primary">{{ formattedProjectType }}</strong></div>
                     </div>
-                </div>
 
-                <form v-if="submitStatus !== 'success'" @submit.prevent="submitEstimation" class="space-y-stack-md">
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
-                        <div>
-                            <label class="block font-label-caps text-label-caps text-on-surface-variant mb-stack-xs transition-colors" for="fullName">Full Name *</label>
-                            <input v-model="contact.fullName" class="w-full bg-surface-bright border border-outline-variant rounded-DEFAULT px-4 py-3 font-body-md text-on-surface focus:border-secondary focus:ring-1 focus:ring-secondary outline-none transition-colors" id="fullName" required type="text"/>
-                        </div>
-                        <div>
-                            <label class="block font-label-caps text-label-caps text-on-surface-variant mb-stack-xs transition-colors" for="company">Company Name *</label>
-                            <input v-model="contact.company" class="w-full bg-surface-bright border border-outline-variant rounded-DEFAULT px-4 py-3 font-body-md text-on-surface focus:border-secondary focus:ring-1 focus:ring-secondary outline-none transition-colors" id="company" required type="text"/>
-                        </div>
-                    </div>
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
-                        <div>
-                            <label class="block font-label-caps text-label-caps text-on-surface-variant mb-stack-xs transition-colors" for="email">Professional Email *</label>
-                            <input v-model="contact.email" class="w-full bg-surface-bright border border-outline-variant rounded-DEFAULT px-4 py-3 font-body-md text-on-surface focus:border-secondary focus:ring-1 focus:ring-secondary outline-none transition-colors" id="email" required type="email"/>
-                        </div>
-                        <div>
-                            <label class="block font-label-caps text-label-caps text-on-surface-variant mb-stack-xs transition-colors" for="phone">Phone Number *</label>
-                            <input v-model="contact.phone" class="w-full bg-surface-bright border border-outline-variant rounded-DEFAULT px-4 py-3 font-body-md text-on-surface focus:border-secondary focus:ring-1 focus:ring-secondary outline-none transition-colors" id="phone" required type="tel"/>
-                        </div>
-                    </div>
-                    <div>
-                        <label class="block font-label-caps text-label-caps text-on-surface-variant mb-stack-xs transition-colors" for="notes">Additional Project Notes (Optional)</label>
-                        <textarea v-model="contact.notes" class="w-full bg-surface-bright border border-outline-variant rounded-DEFAULT px-4 py-3 font-body-md text-on-surface focus:border-secondary focus:ring-1 focus:ring-secondary outline-none transition-colors resize-none" id="notes" rows="4"></textarea>
-                    </div>
-                    <div class="pt-stack-xs flex flex-col-reverse sm:flex-row items-center justify-between gap-4 border-t border-outline-variant mt-stack-md w-full">
-                        <NuxtLink to="/estimation-etape3" class="w-full sm:w-auto justify-center font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors flex items-center gap-1 py-4 sm:py-0">
-                            <span class="material-symbols-outlined text-[18px]">arrow_back</span>
-                            Back to Services
-                        </NuxtLink>
-                        <button :disabled="isSubmitting" class="w-full sm:w-auto justify-center px-6 py-4 sm:py-3 bg-primary text-on-primary font-label-caps text-label-caps rounded-DEFAULT hover:bg-inverse-surface transition-all flex items-center gap-2 shadow-sm hover:shadow-md disabled:opacity-50 cursor-pointer" type="submit">
-                            {{ isSubmitting ? 'Envoi...' : 'Soumettre la Demande' }}
-                            <span v-if="!isSubmitting" class="material-symbols-outlined text-[18px]">send</span>
-                            <span v-else class="material-symbols-outlined text-[18px] animate-spin">sync</span>
+                    <div class="flex flex-col sm:flex-row justify-center gap-3 pt-4">
+                        <a :href="whatsappSuccessUrl" target="_blank" class="bg-green-600 text-white px-6 py-3 rounded font-label-caps text-label-caps hover:bg-green-700 transition-colors inline-flex items-center justify-center gap-2 shadow">
+                            <span class="material-symbols-outlined text-[18px]">chat</span>
+                            Confirmation WhatsApp Direct
+                        </a>
+                        <button @click="printSummary" class="border border-outline-variant px-5 py-3 rounded font-label-caps text-label-caps hover:bg-surface-container-low transition-colors flex items-center justify-center gap-2">
+                            <span class="material-symbols-outlined text-[18px]">print</span>
+                            Imprimer le récapitulatif
                         </button>
+                        <NuxtLink to="/" class="bg-primary text-on-primary px-6 py-3 rounded font-label-caps text-label-caps hover:bg-primary-container transition-colors flex items-center justify-center">
+                            Retour à l'accueil
+                        </NuxtLink>
                     </div>
-                </form>
+                </div>
+
+                <!-- Fallback / Alternative Direct Contact State -->
+                <div v-else-if="submitStatus === 'fallback'" class="space-y-6 text-center py-6">
+                    <div class="w-16 h-16 bg-blue-100 text-secondary rounded-full flex items-center justify-center mx-auto">
+                        <span class="material-symbols-outlined text-4xl">contact_phone</span>
+                    </div>
+                    <div>
+                        <h2 class="font-headline-md text-2xl font-bold text-primary mb-2">Prise en charge directe de votre projet</h2>
+                        <p class="font-body-md text-on-surface-variant max-w-lg mx-auto">
+                            Vos critères d'estimation pour <strong class="text-primary">{{ formattedProjectType }}</strong> sont bien configurés. Pour un traitement immédiat avec devis chiffré en direct :
+                        </p>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row justify-center gap-3 pt-2">
+                        <a :href="whatsappFallbackUrl" target="_blank" class="bg-green-600 text-white px-6 py-3.5 rounded font-label-caps text-label-caps hover:bg-green-700 transition-colors inline-flex items-center justify-center gap-2 shadow">
+                            <span class="material-symbols-outlined text-[18px]">chat</span>
+                            Envoyer le récapitulatif via WhatsApp
+                        </a>
+                        <a href="tel:+237698827952" class="bg-primary text-on-primary px-6 py-3.5 rounded font-label-caps text-label-caps hover:bg-primary-container transition-colors inline-flex items-center justify-center gap-2">
+                            <span class="material-symbols-outlined text-[18px]">call</span>
+                            Appeler le +237 698 827 952
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Standard Form -->
+                <div v-else>
+                    <h2 class="font-headline-sm text-headline-sm text-primary mb-5 flex items-center gap-2 pb-3 border-b border-outline-variant">
+                        <span class="material-symbols-outlined text-secondary">contact_mail</span>
+                        Vos coordonnées de contact
+                    </h2>
+
+                    <form @submit.prevent="submitEstimation" class="space-y-4">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block font-label-caps text-xs text-primary font-bold mb-1.5 uppercase" for="fullName">Nom & Prénom *</label>
+                                <input v-model="contact.fullName" class="w-full bg-surface border border-outline-variant rounded px-3.5 py-2.5 text-sm focus:border-secondary focus:ring-1 focus:ring-secondary outline-none transition-colors" id="fullName" required placeholder="Ex: Jean Dupont" type="text"/>
+                            </div>
+                            <div>
+                                <label class="block font-label-caps text-xs text-primary font-bold mb-1.5 uppercase" for="company">Entreprise / Particulier *</label>
+                                <input v-model="contact.company" class="w-full bg-surface border border-outline-variant rounded px-3.5 py-2.5 text-sm focus:border-secondary focus:ring-1 focus:ring-secondary outline-none transition-colors" id="company" required placeholder="Ex: Société XYZ ou Particulier" type="text"/>
+                            </div>
+                        </div>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block font-label-caps text-xs text-primary font-bold mb-1.5 uppercase" for="email">Adresse Email professionnelle / personnelle *</label>
+                                <input v-model="contact.email" class="w-full bg-surface border border-outline-variant rounded px-3.5 py-2.5 text-sm focus:border-secondary focus:ring-1 focus:ring-secondary outline-none transition-colors" id="email" required placeholder="jean@example.com" type="email"/>
+                            </div>
+                            <div>
+                                <label class="block font-label-caps text-xs text-primary font-bold mb-1.5 uppercase" for="phone">Numéro de Téléphone (WhatsApp actif) *</label>
+                                <input v-model="contact.phone" class="w-full bg-surface border border-outline-variant rounded px-3.5 py-2.5 text-sm focus:border-secondary focus:ring-1 focus:ring-secondary outline-none transition-colors" id="phone" required placeholder="+237 6XX XX XX XX" type="tel"/>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block font-label-caps text-xs text-primary font-bold mb-1.5 uppercase" for="notes">Précisions supplémentaires / Notes sur le projet (Optionnel)</label>
+                            <textarea v-model="contact.notes" class="w-full bg-surface border border-outline-variant rounded px-3.5 py-2.5 text-sm focus:border-secondary focus:ring-1 focus:ring-secondary outline-none transition-colors resize-none" id="notes" rows="3" placeholder="Ex: terrain situé à proximité du carrefour, besoin d'un bornage contradictoire..."></textarea>
+                        </div>
+
+                        <div class="pt-4 flex flex-col-reverse sm:flex-row items-center justify-between gap-4 border-t border-outline-variant mt-6">
+                            <NuxtLink to="/estimation-etape3" class="w-full sm:w-auto justify-center font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors flex items-center gap-1.5 py-3 sm:py-0">
+                                <span class="material-symbols-outlined text-[18px]">arrow_back</span>
+                                Retour aux livrables (Étape 3)
+                            </NuxtLink>
+                            <button :disabled="isSubmitting" class="w-full sm:w-auto justify-center px-8 py-3.5 bg-primary text-on-primary font-label-caps text-label-caps rounded hover:bg-secondary transition-all flex items-center gap-2 shadow hover:shadow-md disabled:opacity-50 cursor-pointer" type="submit">
+                                <span>{{ isSubmitting ? 'Transmission en cours...' : 'Envoyer ma Demande de Devis' }}</span>
+                                <span v-if="!isSubmitting" class="material-symbols-outlined text-[18px]">send</span>
+                                <span v-else class="material-symbols-outlined text-[18px] animate-spin">sync</span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
             </div>
 
             <!-- Summary Sidebar (Right Column, 4 cols) -->
-            <div class="lg:col-span-4 space-y-gutter">
-                <div class="bento-card bg-surface-container-low rounded-lg p-stack-md border border-outline-variant">
-                    <h3 class="font-headline-sm text-headline-sm text-primary mb-stack-sm flex items-center gap-2">
+            <div class="lg:col-span-4 space-y-4">
+                <div class="bg-surface-container-low rounded p-5 md:p-6 border border-outline-variant shadow-sm">
+                    <h3 class="font-headline-sm text-base font-bold text-primary mb-4 flex items-center gap-2 pb-2 border-b border-outline-variant">
                         <span class="material-symbols-outlined text-secondary">summarize</span>
-                        Project Summary
+                        Récapitulatif de votre Projet
                     </h3>
-                    <div class="space-y-stack-sm">
-                        <!-- Project Type Summary -->
-                        <div class="pb-stack-xs border-b border-outline-variant">
-                            <p class="font-label-caps text-label-caps text-on-surface-variant mb-1">Type de Projet</p>
-                            <p class="font-body-md text-body-md text-on-surface font-semibold flex items-center gap-2">
-                                <span class="material-symbols-outlined text-outline text-[20px]">architecture</span>
-                                {{ formattedProjectType }}
-                            </p>
+                    
+                    <div class="space-y-3.5 text-sm">
+                        <!-- Project Type -->
+                        <div class="pb-2.5 border-b border-outline-variant/60">
+                            <p class="text-xs font-label-caps text-on-surface-variant uppercase">Type d'intervention</p>
+                            <p class="font-bold text-primary mt-0.5">{{ formattedProjectType }}</p>
                         </div>
-                        <!-- Site Details Summary -->
-                        <div class="pb-stack-xs border-b border-outline-variant">
-                            <p class="font-label-caps text-label-caps text-on-surface-variant mb-1">Détails du Site</p>
-                            <div class="grid grid-cols-2 gap-2 mt-2">
-                                <div class="bg-surface-bright p-2 rounded-sm border border-outline-variant">
-                                    <span class="block font-mono-data text-mono-data text-on-surface-variant text-xs">SUPERFICIE</span>
-                                    <span class="font-body-sm text-body-sm font-semibold">{{ form.areaValue ? form.areaValue + ' ' + form.areaUnit : 'Non spécifié' }}</span>
-                                </div>
-                                <div class="bg-surface-bright p-2 rounded-sm border border-outline-variant">
-                                    <span class="block font-mono-data text-mono-data text-on-surface-variant text-xs">TERRAIN</span>
-                                    <span class="font-body-sm text-body-sm font-semibold">{{ formattedTerrain }}</span>
-                                </div>
+                        
+                        <!-- Site Details -->
+                        <div class="pb-2.5 border-b border-outline-variant/60">
+                            <p class="text-xs font-label-caps text-on-surface-variant uppercase">Localisation & Terrain</p>
+                            <p class="font-medium text-primary mt-0.5">{{ form.address || 'Non spécifiée' }}</p>
+                            <div class="flex items-center gap-2 mt-1 text-xs text-on-surface-variant">
+                                <span>Surface: <strong>{{ form.areaValue ? form.areaValue + ' ' + form.areaUnit : 'À définir' }}</strong></span>
+                                <span>•</span>
+                                <span>{{ formattedTerrain }}</span>
                             </div>
                         </div>
-                        <!-- Services Summary -->
-                        <div>
-                            <p class="font-label-caps text-label-caps text-on-surface-variant mb-2">Livrables Choisis</p>
-                            <ul class="space-y-2">
-                                <li v-for="d in formattedDeliverables" :key="d" class="flex items-start gap-2">
-                                    <span class="material-symbols-outlined text-secondary text-[20px]">check_circle</span>
-                                    <span class="font-body-sm text-body-sm text-on-surface">{{ d }}</span>
-                                </li>
-                                <li v-if="formattedDeliverables.length === 0" class="text-on-surface-variant italic text-sm">
-                                    Aucun livrable sélectionné
+
+                        <!-- Deliverables -->
+                        <div class="pb-2.5 border-b border-outline-variant/60">
+                            <p class="text-xs font-label-caps text-on-surface-variant uppercase mb-1">Livrables demandés</p>
+                            <ul class="space-y-1">
+                                <li v-for="d in formattedDeliverables" :key="d" class="flex items-center gap-1.5 text-xs text-primary font-medium">
+                                    <span class="material-symbols-outlined text-secondary text-sm">check_circle</span>
+                                    <span>{{ d }}</span>
                                 </li>
                             </ul>
                         </div>
+
+                        <!-- Urgency -->
+                        <div>
+                            <p class="text-xs font-label-caps text-on-surface-variant uppercase">Délai souhaité</p>
+                            <p class="font-bold text-secondary text-xs mt-0.5">{{ formattedUrgency }}</p>
+                        </div>
                     </div>
                 </div>
-                <!-- Trust / Security Callout -->
-                <div class="bg-surface-container-highest rounded-lg p-stack-sm border border-outline-variant flex items-start gap-3">
-                    <span class="material-symbols-outlined text-primary-muted mt-1">shield_lock</span>
+
+                <!-- Trust Callout -->
+                <div class="bg-surface-container-highest rounded p-4 border border-outline-variant flex items-start gap-3 text-xs text-on-surface-variant">
+                    <span class="material-symbols-outlined text-secondary text-lg mt-0.5">verified_user</span>
                     <div>
-                        <h4 class="font-label-caps text-label-caps text-on-surface font-bold mb-1">Data Confidentiality</h4>
-                        <p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
-                            Your information is encrypted and handled in strict accordance with RGPD guidelines. We do not share project specifications with third parties.
-                        </p>
+                        <strong class="text-primary block mb-0.5">Engagement de Confidentialité</strong>
+                        Vos données et coordonnées sont protégées et restent strictement confidentielles.
                     </div>
                 </div>
             </div>
@@ -250,21 +334,7 @@ const formattedDeliverables = computed(() => {
 </template>
 
 <style scoped>
-.topo-bg {
-    background-image: repeating-linear-gradient(45deg, rgba(116, 119, 127, 0.1) 0, rgba(116, 119, 127, 0.1) 1px, transparent 1px, transparent 10px);
-}
-
-.pulse-dot {
-    animation: pulse 2s infinite;
-}
-@keyframes pulse {
-    0% { box-shadow: 0 0 0 0 rgba(0, 106, 101, 0.4); }
-    70% { box-shadow: 0 0 0 6px rgba(0, 106, 101, 0); }
-    100% { box-shadow: 0 0 0 0 rgba(0, 106, 101, 0); }
-}
-
-/* Micro-interaction focus logic from script converted to pure CSS via focus-within */
-.grid > div:focus-within > label {
-    color: #006a65;
-}
+/* Page Estimation Etape 4 */
 </style>
+
+

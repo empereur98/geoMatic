@@ -1,171 +1,212 @@
 <script setup>
+useHead({
+  title: 'Sélection des Livrables & Délais d\'Étude (Étape 3)'
+})
+
+useSeoMeta({
+  title: 'Sélection des Livrables & Délais d\'Étude (Étape 3)',
+  description: 'Étape 3 du simulateur de devis topographique : choisissez vos plans 2D, 3D, relevés drones et délais souhaités.',
+  robots: 'noindex, follow'
+})
+
 const form = useState('estimation-form', () => ({
-  projectType: 'scan3d',
+  projectType: 'topographie',
   address: '',
-  gps: '',
-  terrainType: '',
+  gps: '4.0511° N, 9.7679° E (Douala)',
+  terrainType: 'flat',
   areaValue: '',
-  areaUnit: 'ha',
-  deliverables: ['3d_models'],
+  areaUnit: 'm2',
+  deliverables: ['2d_plans'],
   urgency: 'standard'
 }))
+
+const deliverablesOptions = [
+  {
+    id: '2d_plans',
+    title: 'Plans 2D & Bornage',
+    desc: 'Plans de masse cotés, délimitation des bornes et plans cadastraux indispensables pour permis de bâtir et notaires.',
+    icon: 'architecture',
+    badge: 'Standard'
+  },
+  {
+    id: '3d_models',
+    title: 'Modèle 3D & Maquette BIM',
+    desc: 'Nuage de points 3D et maquette numérique pour architectes, ingénieurs et suivi de bâtiment (DWG, Revit, IFC).',
+    icon: 'domain',
+    badge: 'Haute précision'
+  },
+  {
+    id: 'orthophotos',
+    title: 'Photos Aériennes par Drone',
+    desc: 'Orthophotographie aérienne haute résolution géoréférencée pour visualiser l\'ensemble du terrain à l\'échelle.',
+    icon: 'map',
+    badge: 'Vue d\'ensemble'
+  },
+  {
+    id: 'tech_reports',
+    title: 'Rapport & Visa Technique',
+    desc: 'Rapport d\'expertise certifié avec calcul de volumes (déblais/remblais), contrôle de nivellement et conformité.',
+    icon: 'description',
+    badge: 'Certification'
+  }
+]
+
+const toggleDeliverable = (id) => {
+  const index = form.value.deliverables.indexOf(id)
+  if (index > -1) {
+    if (form.value.deliverables.length > 1) {
+      form.value.deliverables.splice(index, 1)
+    }
+  } else {
+    form.value.deliverables.push(id)
+  }
+}
 </script>
 
 <template>
-  <div class="bg-surface-bright text-on-surface font-body-md text-body-md min-h-screen flex flex-col antialiased topo-bg">
+  <div class="bg-surface text-on-surface font-body-md min-h-screen flex flex-col antialiased">
     <!-- Main Content -->
-    <main class="flex-grow pt-24 pb-stack-xl px-margin-mobile md:px-margin-desktop w-full max-w-container-max mx-auto">
-        <!-- Stepper -->
-        <div class="mb-stack-lg flex flex-col md:flex-row items-center justify-center space-y-4 md:space-y-0 md:space-x-4 w-full max-w-3xl mx-auto">
-            <!-- Step 1 -->
-            <div class="flex items-center">
-                <div class="w-8 h-8 rounded-full bg-surface-variant flex items-center justify-center text-outline-variant border border-outline-variant">
-                    <span class="material-symbols-outlined text-[16px]">check</span>
-                </div>
-                <span class="ml-2 font-label-caps text-label-caps text-on-surface-variant hidden md:block">Site Detail</span>
+    <main class="flex-grow pt-8 pb-stack-xl px-4 md:px-margin-desktop w-full max-w-container-max mx-auto">
+        
+        <!-- Header -->
+        <div class="mb-6">
+            <div class="inline-flex items-center gap-2 mb-2 bg-secondary/10 text-secondary px-2.5 py-1 rounded text-xs font-semibold">
+                <span class="w-2 h-2 rounded-full bg-secondary"></span>
+                <span>ÉTAPE 3 SUR 4 • DOCUMENTS & DÉLAIS</span>
             </div>
-            <div class="h-px w-12 bg-outline-variant hidden md:block"></div>
-            <!-- Step 2 -->
-            <div class="flex items-center">
-                <div class="w-8 h-8 rounded-full bg-surface-variant flex items-center justify-center text-outline-variant border border-outline-variant">
-                    <span class="material-symbols-outlined text-[16px]">check</span>
-                </div>
-                <span class="ml-2 font-label-caps text-label-caps text-on-surface-variant hidden md:block">Scope</span>
-            </div>
-            <div class="h-px w-12 bg-outline-variant hidden md:block"></div>
-            <!-- Step 3 (Active) -->
-            <div class="flex items-center">
-                <div class="w-8 h-8 rounded-full bg-secondary text-on-primary flex items-center justify-center relative">
-                    <span class="font-mono-data text-mono-data">3</span>
-                    <div class="absolute -inset-1 rounded-full border border-secondary animate-ping opacity-20"></div>
-                </div>
-                <span class="ml-2 font-label-caps text-label-caps text-primary">Services &amp; Options</span>
-            </div>
-            <div class="h-px w-12 bg-outline-variant hidden md:block border-dashed"></div>
-            <!-- Step 4 -->
-            <div class="flex items-center opacity-50">
-                <div class="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center text-outline border border-outline-variant">
-                    <span class="font-mono-data text-mono-data">4</span>
-                </div>
-                <span class="ml-2 font-label-caps text-label-caps text-on-surface-variant hidden md:block">Review</span>
-            </div>
+            <h1 class="font-headline-md text-headline-md text-primary font-bold">Quels documents et livrables souhaitez-vous recevoir ?</h1>
+            <p class="font-body-md text-on-surface-variant max-w-2xl text-sm md:text-base">
+                Sélectionnez un ou plusieurs formats de livrables nécessaires pour votre dossier (plans de géomètre, maquette 3D, rapport technique).
+            </p>
         </div>
 
-        <div class="mb-stack-md">
-            <h1 class="font-headline-md text-headline-md text-primary tracking-tight">Configure Deliverables</h1>
-            <p class="font-body-md text-body-md text-on-surface-variant mt-2 max-w-2xl">Select the required engineering outputs and specify the project timeline urgency. Multi-selection is supported for outputs.</p>
+        <!-- Unified Stepper -->
+        <div class="bg-surface-container-lowest border border-outline-variant rounded p-3 md:p-4 mb-6 flex items-center justify-between overflow-x-auto shadow-sm">
+            <!-- Step 1 -->
+            <NuxtLink to="/estimation" class="flex items-center gap-2 text-secondary font-semibold whitespace-nowrap hover:underline">
+                <span class="w-6 h-6 rounded-full bg-secondary text-on-secondary flex items-center justify-center font-mono-data text-xs">
+                    <span class="material-symbols-outlined text-[14px]">check</span>
+                </span>
+                <span class="text-xs md:text-sm font-label-caps uppercase">1. Projet</span>
+            </NuxtLink>
+            <div class="h-px w-6 md:w-12 bg-secondary shrink-0"></div>
+            <!-- Step 2 -->
+            <NuxtLink to="/estimation-etape2" class="flex items-center gap-2 text-secondary font-semibold whitespace-nowrap hover:underline">
+                <span class="w-6 h-6 rounded-full bg-secondary text-on-secondary flex items-center justify-center font-mono-data text-xs">
+                    <span class="material-symbols-outlined text-[14px]">check</span>
+                </span>
+                <span class="text-xs md:text-sm font-label-caps uppercase">2. Terrain</span>
+            </NuxtLink>
+            <div class="h-px w-6 md:w-12 bg-secondary shrink-0"></div>
+            <!-- Step 3 (Active) -->
+            <div class="flex items-center gap-2 text-secondary font-semibold border-b-2 border-secondary pb-1 whitespace-nowrap">
+                <span class="w-6 h-6 rounded-full bg-secondary text-on-secondary flex items-center justify-center font-mono-data text-xs">3</span>
+                <span class="text-xs md:text-sm font-label-caps uppercase">Livrables & Délais</span>
+            </div>
+            <div class="h-px w-6 md:w-12 bg-outline-variant shrink-0"></div>
+            <!-- Step 4 -->
+            <div class="flex items-center gap-2 text-on-surface-variant/70 whitespace-nowrap">
+                <span class="w-6 h-6 rounded-full bg-surface-container-high text-on-surface-variant flex items-center justify-center font-mono-data text-xs">4</span>
+                <span class="text-xs md:text-sm font-label-caps uppercase">Devis & Contact</span>
+            </div>
         </div>
 
         <!-- Section: Deliverables -->
-        <section class="mb-stack-xl">
-            <div class="flex items-center justify-between mb-stack-sm">
-                <h2 class="font-label-caps text-label-caps text-outline uppercase tracking-widest">Output Formats</h2>
-                <span v-if="form.projectType === 'scan3d'" class="text-[10px] font-label-caps text-secondary bg-secondary-fixed/20 px-2 py-1 rounded-sm">Recommandé : Modèles 3D</span>
-                <span v-else-if="form.projectType === 'photogrammetrie'" class="text-[10px] font-label-caps text-secondary bg-secondary-fixed/20 px-2 py-1 rounded-sm">Recommandé : Orthophotos</span>
-                <span v-else-if="form.projectType === 'topographie'" class="text-[10px] font-label-caps text-secondary bg-secondary-fixed/20 px-2 py-1 rounded-sm">Recommandé : Plans 2D</span>
+        <section class="mb-8">
+            <div class="flex items-center justify-between mb-4">
+                <h2 class="font-headline-sm text-[18px] font-bold text-primary flex items-center gap-2">
+                    <span class="material-symbols-outlined text-secondary">folder_zip</span>
+                    1. Choix des livrables (sélection multiple possible)
+                </h2>
+                <span class="text-xs text-on-surface-variant font-medium">Cliquez pour cocher / décocher</span>
             </div>
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter">
-                <!-- Card 1 -->
-                <label class="relative cursor-pointer group block h-full">
-                    <input v-model="form.deliverables" class="peer sr-only bento-input" name="deliverable" type="checkbox" value="2d_plans"/>
-                    <div class="bento-card h-full bg-surface-container-lowest border border-outline-variant rounded-sm p-stack-md transition-all duration-300 relative overflow-hidden flex flex-col hover:border-outline hover:bg-surface-container-low">
-                        <div class="bento-indicator absolute top-0 left-0 w-full h-1 bg-secondary opacity-0 transition-opacity"></div>
-                        <div class="icon-container text-on-surface-variant mb-stack-sm transition-colors">
-                            <span class="material-symbols-outlined" data-icon="architecture" style="font-size: 32px;">architecture</span>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div 
+                    v-for="deliv in deliverablesOptions" 
+                    :key="deliv.id"
+                    @click="toggleDeliverable(deliv.id)"
+                    :class="[
+                        'bento-card border rounded p-4 md:p-5 cursor-pointer flex flex-col justify-between transition-all select-none',
+                        form.deliverables.includes(deliv.id) 
+                            ? 'border-secondary border-t-4 bg-secondary/5 shadow-md ring-1 ring-secondary/30' 
+                            : 'border-outline-variant hover:border-secondary/60 bg-surface-container-lowest'
+                    ]"
+                >
+                    <div>
+                        <div class="flex justify-between items-start mb-3">
+                            <div :class="[
+                                'p-2.5 rounded border transition-colors',
+                                form.deliverables.includes(deliv.id) ? 'bg-secondary text-on-secondary border-secondary' : 'bg-surface-container-low border-outline-variant text-primary'
+                            ]">
+                                <span class="material-symbols-outlined text-2xl">{{ deliv.icon }}</span>
+                            </div>
+                            
+                            <div :class="[
+                                'w-6 h-6 rounded border flex items-center justify-center transition-colors',
+                                form.deliverables.includes(deliv.id) ? 'border-secondary bg-secondary text-on-secondary' : 'border-outline-variant bg-transparent'
+                            ]">
+                                <span :class="['material-symbols-outlined text-[16px] transition-opacity', form.deliverables.includes(deliv.id) ? 'opacity-100' : 'opacity-0']">check</span>
+                            </div>
                         </div>
-                        <h3 class="font-headline-sm text-[18px] leading-snug font-semibold text-primary mb-2">2D Plans</h3>
-                        <p class="font-body-sm text-body-sm text-on-surface-variant flex-grow">High-precision CAD floor plans, elevations, and sectional drawings.</p>
-                        <div class="mt-4 flex items-center text-outline-variant peer-checked:text-secondary transition-colors">
-                            <span class="material-symbols-outlined text-[20px] ml-auto opacity-0 group-hover:opacity-50 peer-checked:opacity-100">check_circle</span>
-                        </div>
+                        <h3 class="font-headline-sm text-[16px] font-bold text-primary mb-2">{{ deliv.title }}</h3>
+                        <p class="font-body-sm text-xs text-on-surface-variant leading-relaxed">{{ deliv.desc }}</p>
                     </div>
-                </label>
-                <!-- Card 2 -->
-                <label class="relative cursor-pointer group block h-full">
-                    <input v-model="form.deliverables" class="peer sr-only bento-input" name="deliverable" type="checkbox" value="3d_models"/>
-                    <div class="bento-card h-full bg-surface-container-lowest border border-outline-variant rounded-sm p-stack-md transition-all duration-300 relative overflow-hidden flex flex-col hover:border-outline hover:bg-surface-container-low">
-                        <div class="bento-indicator absolute top-0 left-0 w-full h-1 bg-secondary opacity-0 transition-opacity"></div>
-                        <div class="icon-container text-on-surface-variant mb-stack-sm transition-colors">
-                            <span class="material-symbols-outlined" data-icon="domain" style="font-size: 32px;">domain</span>
-                        </div>
-                        <h3 class="font-headline-sm text-[18px] leading-snug font-semibold text-primary mb-2">3D Models (BIM)</h3>
-                        <p class="font-body-sm text-body-sm text-on-surface-variant flex-grow">Intelligent Digital Twins with semantic structural data (LOD 300+).</p>
-                        <div class="mt-4 flex items-center text-outline-variant peer-checked:text-secondary transition-colors">
-                            <span class="material-symbols-outlined text-[20px] ml-auto opacity-0 group-hover:opacity-50 peer-checked:opacity-100">check_circle</span>
-                        </div>
+
+                    <div class="mt-4 pt-3 border-t border-outline-variant/40 flex items-center justify-between">
+                        <span class="text-[11px] font-mono-data text-secondary font-semibold">{{ deliv.badge }}</span>
+                        <span :class="['text-xs font-semibold', form.deliverables.includes(deliv.id) ? 'text-secondary' : 'text-on-surface-variant']">
+                            {{ form.deliverables.includes(deliv.id) ? 'Sélectionné' : 'Ajouter' }}
+                        </span>
                     </div>
-                </label>
-                <!-- Card 3 -->
-                <label class="relative cursor-pointer group block h-full">
-                    <input v-model="form.deliverables" class="peer sr-only bento-input" name="deliverable" type="checkbox" value="orthophotos"/>
-                    <div class="bento-card h-full bg-surface-container-lowest border border-outline-variant rounded-sm p-stack-md transition-all duration-300 relative overflow-hidden flex flex-col hover:border-outline hover:bg-surface-container-low">
-                        <div class="bento-indicator absolute top-0 left-0 w-full h-1 bg-secondary opacity-0 transition-opacity"></div>
-                        <div class="icon-container text-on-surface-variant mb-stack-sm transition-colors">
-                            <span class="material-symbols-outlined" data-icon="map" style="font-size: 32px;">map</span>
-                        </div>
-                        <h3 class="font-headline-sm text-[18px] leading-snug font-semibold text-primary mb-2">Orthophotos</h3>
-                        <p class="font-body-sm text-body-sm text-on-surface-variant flex-grow">Georeferenced high-resolution aerial imagery mapped to terrain.</p>
-                        <div class="mt-4 flex items-center text-outline-variant peer-checked:text-secondary transition-colors">
-                            <span class="material-symbols-outlined text-[20px] ml-auto opacity-0 group-hover:opacity-50 peer-checked:opacity-100">check_circle</span>
-                        </div>
-                    </div>
-                </label>
-                <!-- Card 4 -->
-                <label class="relative cursor-pointer group block h-full">
-                    <input v-model="form.deliverables" class="peer sr-only bento-input" name="deliverable" type="checkbox" value="tech_reports"/>
-                    <div class="bento-card h-full bg-surface-container-lowest border border-outline-variant rounded-sm p-stack-md transition-all duration-300 relative overflow-hidden flex flex-col hover:border-outline hover:bg-surface-container-low">
-                        <div class="bento-indicator absolute top-0 left-0 w-full h-1 bg-secondary opacity-0 transition-opacity"></div>
-                        <div class="icon-container text-on-surface-variant mb-stack-sm transition-colors">
-                            <span class="material-symbols-outlined" data-icon="description" style="font-size: 32px;">description</span>
-                        </div>
-                        <h3 class="font-headline-sm text-[18px] leading-snug font-semibold text-primary mb-2">Technical Reports</h3>
-                        <p class="font-body-sm text-body-sm text-on-surface-variant flex-grow">Comprehensive analysis, volumetrics, and structural assessments.</p>
-                        <div class="mt-4 flex items-center text-outline-variant peer-checked:text-secondary transition-colors">
-                            <span class="material-symbols-outlined text-[20px] ml-auto opacity-0 group-hover:opacity-50 peer-checked:opacity-100">check_circle</span>
-                        </div>
-                    </div>
-                </label>
+                </div>
             </div>
         </section>
 
         <!-- Section: Urgency -->
-        <section class="mb-stack-xl">
-            <h2 class="font-label-caps text-label-caps text-outline mb-stack-sm uppercase tracking-widest">Processing Urgency</h2>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter max-w-4xl">
-                <!-- Option 1 -->
-                <label class="relative cursor-pointer group block">
-                    <input v-model="form.urgency" class="peer sr-only bento-input" name="urgency" type="radio" value="standard"/>
-                    <div class="bento-card bg-surface-container-lowest border border-outline-variant rounded-sm p-stack-md transition-all duration-300 relative overflow-hidden flex items-center hover:border-outline hover:bg-surface-container-low">
-                        <div class="bento-indicator absolute top-0 left-0 w-1 h-full bg-secondary opacity-0 transition-opacity"></div>
-                        <div class="icon-container text-on-surface-variant mr-stack-md transition-colors">
-                            <span class="material-symbols-outlined" data-icon="schedule" style="font-size: 28px;">schedule</span>
+        <section class="mb-8 bg-surface-container-lowest border border-outline-variant rounded p-6 shadow-sm">
+            <h2 class="font-headline-sm text-[18px] font-bold text-primary mb-4 flex items-center gap-2">
+                <span class="material-symbols-outlined text-secondary">schedule</span>
+                2. Quel est votre niveau d'urgence pour cette intervention ?
+            </h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <!-- Standard -->
+                <label class="relative cursor-pointer block">
+                    <input v-model="form.urgency" class="sr-only" name="urgency" type="radio" value="standard"/>
+                    <div :class="[
+                        'border rounded p-4 flex items-start gap-3 transition-all',
+                        form.urgency === 'standard' ? 'border-secondary border-l-4 bg-secondary/5 ring-1 ring-secondary/20' : 'border-outline-variant hover:border-secondary/50'
+                    ]">
+                        <div class="w-5 h-5 rounded-full border-2 mt-0.5 flex items-center justify-center shrink-0" :class="form.urgency === 'standard' ? 'border-secondary' : 'border-outline-variant'">
+                            <div class="w-2.5 h-2.5 rounded-full bg-secondary" v-if="form.urgency === 'standard'"></div>
                         </div>
-                        <div class="flex-grow">
-                            <h3 class="font-headline-sm text-[18px] font-semibold text-primary">Standard Processing</h3>
-                            <p class="font-body-sm text-body-sm text-on-surface-variant">Estimated delivery within 5-7 business days.</p>
-                        </div>
-                        <div class="w-5 h-5 rounded-full border-2 border-outline-variant peer-checked:border-secondary flex items-center justify-center transition-colors">
-                            <div class="w-2.5 h-2.5 rounded-full bg-secondary opacity-0 peer-checked:opacity-100 transition-opacity"></div>
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <h3 class="font-headline-sm text-base font-bold text-primary">Délai Standard (Recommandé)</h3>
+                                <span class="bg-surface-container-high text-on-surface-variant text-[11px] px-2 py-0.5 rounded font-medium">5 à 7 jours</span>
+                            </div>
+                            <p class="font-body-sm text-xs text-on-surface-variant mt-1">Planification normale avec notre équipe de terrain et remise des plans complets après traitement.</p>
                         </div>
                     </div>
                 </label>
-                <!-- Option 2 -->
-                <label class="relative cursor-pointer group block">
-                    <input v-model="form.urgency" class="peer sr-only bento-input" name="urgency" type="radio" value="express"/>
-                    <div class="bento-card bg-surface-container-lowest border border-outline-variant rounded-sm p-stack-md transition-all duration-300 relative overflow-hidden flex items-center hover:border-outline hover:bg-surface-container-low">
-                        <div class="bento-indicator absolute top-0 left-0 w-1 h-full bg-secondary opacity-0 transition-opacity"></div>
-                        <div class="icon-container text-on-surface-variant mr-stack-md transition-colors">
-                            <span class="material-symbols-outlined" data-icon="bolt" style="font-size: 28px;">bolt</span>
+
+                <!-- Express -->
+                <label class="relative cursor-pointer block">
+                    <input v-model="form.urgency" class="sr-only" name="urgency" type="radio" value="express"/>
+                    <div :class="[
+                        'border rounded p-4 flex items-start gap-3 transition-all',
+                        form.urgency === 'express' ? 'border-secondary border-l-4 bg-secondary/5 ring-1 ring-secondary/20' : 'border-outline-variant hover:border-secondary/50'
+                    ]">
+                        <div class="w-5 h-5 rounded-full border-2 mt-0.5 flex items-center justify-center shrink-0" :class="form.urgency === 'express' ? 'border-secondary' : 'border-outline-variant'">
+                            <div class="w-2.5 h-2.5 rounded-full bg-secondary" v-if="form.urgency === 'express'"></div>
                         </div>
-                        <div class="flex-grow">
-                            <h3 class="font-headline-sm text-[18px] font-semibold text-primary flex items-center gap-2">
-                                Express Processing
-                                <span class="bg-surface-variant text-on-surface-variant px-2 py-0.5 rounded-sm font-mono-data text-[11px]">+30% Surcharge</span>
-                            </h3>
-                            <p class="font-body-sm text-body-sm text-on-surface-variant">Priority queue. Delivery within 48 hours.</p>
-                        </div>
-                        <div class="w-5 h-5 rounded-full border-2 border-outline-variant peer-checked:border-secondary flex items-center justify-center transition-colors">
-                            <div class="w-2.5 h-2.5 rounded-full bg-secondary opacity-0 peer-checked:opacity-100 transition-opacity"></div>
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <h3 class="font-headline-sm text-base font-bold text-primary">Intervention Express Prioritaire</h3>
+                                <span class="bg-secondary/20 text-secondary text-[11px] px-2 py-0.5 rounded font-bold">48h à 72h</span>
+                            </div>
+                            <p class="font-body-sm text-xs text-on-surface-variant mt-1">Mobilisation d'urgence pour démarrage immédiat de chantier ou signature notariée imminente.</p>
                         </div>
                     </div>
                 </label>
@@ -173,13 +214,14 @@ const form = useState('estimation-form', () => ({
         </section>
 
         <!-- Navigation Actions -->
-        <div class="flex flex-col-reverse sm:flex-row justify-between items-center gap-4 border-t border-outline-variant pt-stack-md mt-stack-xl w-full">
-            <NuxtLink to="/estimation-etape2" class="w-full sm:w-auto text-center px-6 py-4 sm:py-3 border border-outline-variant rounded-sm text-on-surface font-label-caps text-label-caps hover:bg-surface-container-low transition-colors duration-200">
-                Précédent
+        <div class="flex flex-col-reverse sm:flex-row justify-between items-center gap-4">
+            <NuxtLink to="/estimation-etape2" class="w-full sm:w-auto justify-center px-6 py-3.5 border border-outline-variant rounded text-on-surface font-label-caps text-label-caps hover:bg-surface-container-low transition-colors flex items-center gap-2">
+                <span class="material-symbols-outlined text-[18px]">arrow_back</span>
+                Étape 2 (Détails du Terrain)
             </NuxtLink>
-            <NuxtLink to="/estimation-etape4" class="w-full sm:w-auto justify-center px-8 py-4 sm:py-3 bg-primary text-on-primary rounded-sm font-label-caps text-label-caps hover:bg-inverse-surface transition-colors duration-200 shadow-sm flex items-center gap-2 group inline-flex">
-                Continuer
-                <span class="material-symbols-outlined text-[18px] group-hover:translate-x-1 transition-transform" data-icon="arrow_forward">arrow_forward</span>
+            <NuxtLink to="/estimation-etape4" class="w-full sm:w-auto justify-center px-8 py-3.5 bg-primary text-on-primary rounded font-label-caps text-label-caps hover:bg-secondary transition-all shadow-sm flex items-center gap-2">
+                Finaliser et Recevoir mon Devis (Étape 4/4)
+                <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
             </NuxtLink>
         </div>
     </main>
@@ -187,21 +229,7 @@ const form = useState('estimation-form', () => ({
 </template>
 
 <style scoped>
-.topo-bg {
-    background-image: repeating-linear-gradient(45deg, rgba(116, 119, 127, 0.1) 0, rgba(116, 119, 127, 0.1) 1px, transparent 1px, transparent 10px);
-}
-
-/* Custom Checkbox/Radio hiding for Bento Cards */
-.bento-input:checked + .bento-card {
-    border-color: #006a65;
-    background-color: #f3f4f5;
-    transform: translateY(-4px);
-    box-shadow: 0 10px 25px -5px rgba(0, 31, 63, 0.1);
-}
-.bento-input:checked + .bento-card .bento-indicator {
-    opacity: 1;
-}
-.bento-input:checked + .bento-card .icon-container {
-    color: #006a65;
-}
+/* Page Estimation Etape 3 */
 </style>
+
+
