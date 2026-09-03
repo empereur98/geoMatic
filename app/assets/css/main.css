@@ -6,38 +6,47 @@
     .nav-link {
         @apply text-on-surface-variant hover:text-primary hover:bg-surface-container-low transition-colors duration-200 cursor-pointer px-2.5 py-1.5 rounded font-medium text-sm border-b-2 border-transparent;
     }
+
     .nav-link.router-link-active {
         @apply text-secondary border-secondary rounded-none bg-transparent hover:bg-transparent font-semibold;
     }
+
     .nav-link-mobile {
         @apply text-on-surface-variant hover:text-primary transition-colors duration-200 cursor-pointer rounded-lg hover:bg-surface-container-low;
     }
+
     .nav-link-mobile.router-link-active {
         @apply text-secondary font-bold bg-secondary/10;
     }
+
     .topo-bg {
         background-image: repeating-linear-gradient(0deg, transparent, transparent 49px, rgba(116, 119, 127, 0.08) 50px),
-                          repeating-linear-gradient(90deg, transparent, transparent 49px, rgba(116, 119, 127, 0.08) 50px);
+            repeating-linear-gradient(90deg, transparent, transparent 49px, rgba(116, 119, 127, 0.08) 50px);
     }
+
     .topo-grid {
-        background-image: 
+        background-image:
             linear-gradient(to right, rgba(0, 31, 63, 0.05) 1px, transparent 1px),
             linear-gradient(to bottom, rgba(0, 31, 63, 0.05) 1px, transparent 1px);
         background-size: 40px 40px;
     }
+
     .topo-grid-dark {
-        background-image: 
+        background-image:
             linear-gradient(to right, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
             linear-gradient(to bottom, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
         background-size: 40px 40px;
     }
+
     .bento-card {
         transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
     }
+
     .bento-card:hover {
         transform: translateY(-4px);
         box-shadow: 0 12px 28px -6px rgba(0, 31, 63, 0.12), 0 8px 12px -6px rgba(0, 31, 63, 0.08);
     }
+
     .precision-dot {
         width: 8px;
         height: 8px;
@@ -49,9 +58,20 @@
 }
 
 @keyframes pulse-precision {
-    0% { transform: scale(1); opacity: 1; }
-    50% { transform: scale(1.5); opacity: 0.5; }
-    100% { transform: scale(1); opacity: 1; }
+    0% {
+        transform: scale(1);
+        opacity: 1;
+    }
+
+    50% {
+        transform: scale(1.5);
+        opacity: 0.5;
+    }
+
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
 }
 
 html {
@@ -68,6 +88,7 @@ body {
 .modal-leave-active {
     transition: opacity 0.25s ease, transform 0.25s ease;
 }
+
 .modal-enter-from,
 .modal-leave-to {
     opacity: 0;
@@ -84,4 +105,14 @@ body {
 .fade-leave-to {
     opacity: 0;
     backdrop-filter: blur(0px);
+}
+
+/* Masquer les barres de défilement tout en permettant le scroll horizontal fluide sur mobile */
+.no-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+
+.no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
 }
